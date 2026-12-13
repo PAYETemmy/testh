@@ -85,7 +85,7 @@ footer a{color:inherit}
 <h1>Atomes du vocabulaire du cours Python</h1>
 <p>Les 110 notions du tutoriel officiel de Python 3.14. 109 atomes sont reliés entre eux comme des neurones, par 243 liaisons : chaque liaison part d’une notion et descend vers une notion que sa définition utilise. On lit de bas en haut : au niveau 0, les définitions ne s’appuient sur aucune autre notion ; chaque niveau au-dessus s’appuie sur des niveaux inférieurs, jusqu’au niveau 11.</p>
 <p>Certaines notions se définissent l’une par l’autre. Dans ce cas, la liaison qui renvoie à une notion présentée plus loin dans le cours est tracée en pointillé (33 liaisons) : elle ne compte pas pour le niveau, et la définition se comprend entièrement après coup.</p>
-<p>Survolez un atome pour lire sa définition et éclairer ses liaisons ; cliquez pour la garder affichée, cliquez de nouveau pour la refermer. Un seul panneau reste affiché : cliquer un autre atome ferme le précédent.</p>
+<p>Survolez un atome pour lire sa définition et éclairer ses liaisons. Cliquez des atomes l’un après l’autre : ils restent sélectionnés, avec leurs liaisons éclairées, et seul le panneau du dernier atome cliqué reste affiché. Cliquez de nouveau un atome sélectionné pour le retirer.</p>
 <p class="src">Notions : celles que le <a href="https://docs.python.org/fr/3.14/tutorial/index.html">tutoriel officiel</a> met en italique quand il les présente, celles des titres de ses sections, « commentaire » tiré de son index, et six mots que le cours emploie partout (variable, valeur, expression, instruction, boucle, condition). Définitions : rédigées en français d’après les explications du tutoriel ; chacune indique le chapitre où la notion apparaît. Liaisons : notions de la liste nommées dans chaque définition. Tutoriel © Python Software Foundation, sous licence Python Software Foundation License Version 2.</p>
 </div>
 </footer>
@@ -99,8 +99,9 @@ footer a{color:inherit}
   const defs = {};
   document.querySelectorAll("#defs > div").forEach(d => defs[d.dataset.id] = d.innerHTML);
   const liens = [...mol.querySelectorAll(".l")];
-  // une seule carte à la fois : la carte épinglée, ou celle de l'atome survolé
-  let fixe = null, survol = null, apercu = null;
+  // les atomes cliqués restent sélectionnés ; seule la carte du dernier cliqué reste affichée
+  const choix = new Set();
+  let courant = null, survol = null, apercu = null;
 
   const carte = (id, el) => {
     const c = document.createElement("div");
@@ -119,24 +120,29 @@ footer a{color:inherit}
     return c;
   };
   const eclairer = () => {
-    const id = survol || (fixe && fixe.id);
+    const actifs = new Set(choix);
+    if (survol) actifs.add(survol);
     mol.querySelectorAll(".at.actif,.at.voisin").forEach(a => a.classList.remove("actif", "voisin"));
     liens.forEach(l => l.classList.remove("actif"));
-    const at = id && mol.querySelector("#" + id);
-    mol.classList.toggle("focus", !!at);
-    if (!at) return;
-    at.classList.add("actif");
-    liens.forEach(l => {
-      if (l.dataset.de === id || l.dataset.vers === id) {
-        l.classList.add("actif");
-        mol.querySelector("#" + (l.dataset.de === id ? l.dataset.vers : l.dataset.de)).classList.add("voisin");
-      }
+    const sur = [...actifs].filter(id => mol.querySelector("#" + id));
+    mol.classList.toggle("focus", sur.length > 0);
+    sur.forEach(id => {
+      mol.querySelector("#" + id).classList.add("actif");
+      liens.forEach(l => {
+        if (l.dataset.de === id || l.dataset.vers === id) {
+          l.classList.add("actif");
+          mol.querySelector("#" + (l.dataset.de === id ? l.dataset.vers : l.dataset.de)).classList.add("voisin");
+        }
+      });
     });
   };
+  const fermerCarte = () => {
+    if (courant) { courant.c.remove(); courant = null; }
+  };
   const montrer = el => {
-    if (fixe && fixe.id === el.id) return;
+    if (courant && courant.id === el.id) return;
     if (apercu) apercu.remove();
-    if (fixe) fixe.c.hidden = true;
+    if (courant) courant.c.hidden = true;
     survol = el.id;
     apercu = carte(el.id, el);
     eclairer();
@@ -145,26 +151,23 @@ footer a{color:inherit}
     if (survol !== el.id) return;
     survol = null;
     if (apercu) { apercu.remove(); apercu = null; }
-    if (fixe) fixe.c.hidden = false;
+    if (courant) courant.c.hidden = false;
     eclairer();
   };
-  const lacher = () => {
-    if (!fixe) return;
-    fixe.c.remove();
-    fixe.el.classList.remove("epingle");
-    fixe = null;
-  };
   const basculer = el => {
-    if (fixe && fixe.id === el.id) {
-      lacher();
+    if (choix.has(el.id)) {
+      choix.delete(el.id);
+      el.classList.remove("epingle");
+      if (courant && courant.id === el.id) fermerCarte();
     } else {
-      lacher();
+      choix.add(el.id);
+      el.classList.add("epingle");
+      fermerCarte();
       if (apercu) { apercu.remove(); apercu = null; }
       survol = null;
       const c = carte(el.id, el);
       c.classList.add("fixe");
-      fixe = { id: el.id, el, c };
-      el.classList.add("epingle");
+      courant = { id: el.id, el, c };
     }
     eclairer();
   };
@@ -180,12 +183,12 @@ footer a{color:inherit}
     });
   });
   const replacer = () => {
-    if (!fixe) return;
-    const cache = fixe.c.hidden;
-    fixe.c.remove();
-    fixe.c = carte(fixe.id, fixe.el);
-    fixe.c.classList.add("fixe");
-    fixe.c.hidden = cache;
+    if (!courant) return;
+    const cache = courant.c.hidden;
+    courant.c.remove();
+    courant.c = carte(courant.id, courant.el);
+    courant.c.classList.add("fixe");
+    courant.c.hidden = cache;
   };
   window.addEventListener("resize", replacer);
   window.scrollTo(0, document.documentElement.scrollHeight);
