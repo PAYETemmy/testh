@@ -69,6 +69,7 @@ code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .carte p.cours{margin-top:8px;color:var(--mute);font-size:14px}
 .carte.fixe{z-index:5}
 .carte[hidden]{display:none}
+.carte pre.ex{margin:6px 0 0;padding:8px 10px;max-height:min(160px,22vh);overflow:auto;background:#0b1715;border:1px solid var(--sep);border-radius:8px;color:var(--ink);font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;-webkit-overflow-scrolling:touch}
 #defs{display:none}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 #parcours{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(720px,calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));z-index:20;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;padding:6px;background:#0b1715;border:2px solid var(--c1);border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
@@ -107,6 +108,7 @@ footer a{color:inherit}
 <p>Certaines notions se définissent l’une par l’autre. Dans ce cas, la liaison qui renvoie à une notion vue plus loin dans le parcours est tracée en pointillé (23 liaisons) : elle ne compte pas pour le niveau, et la définition se comprend entièrement après coup.</p>
 <p><b>Par où commencer :</b> suivez le parcours avec le bouton « Suivant », en bas de l’écran. Les atomes sont numérotés dans un ordre où chaque définition n’utilise que des notions déjà vues ; le panneau de chaque notion indique sur quelles notions elle s’appuie, avec leur numéro. Cet ordre est un tri topologique, la méthode standard pour ordonner des éléments qui dépendent les uns des autres (celle du module <code>graphlib</code> de la bibliothèque standard de Python) ; à égalité, l’ordre du cours décide. Quand des notions se définissent l’une par l’autre, aucun ordre ne peut tout satisfaire : l’ordre choisi réduit le nombre de renvois vers l’avant (problème standard de l’ensemble d’arcs de rétroaction, en anglais <i>feedback arc set</i>). Il en reste 23, marqués « plus loin » dans le panneau et tracés en pointillé.</p>
 <p>Survolez un atome pour lire sa définition et éclairer les notions sur lesquelles elle s’appuie. Cliquez des atomes l’un après l’autre : ils restent sélectionnés, et seul le panneau du dernier atome cliqué reste affiché. Cliquez de nouveau un atome sélectionné pour le retirer.</p>
+<p><b>Exemples :</b> quand le tutoriel officiel en donne un, le panneau d’une notion montre l’exemple de code qui accompagne son explication, recopié tel quel depuis le tutoriel. Le code des exemples de la documentation Python est publié sous licence Zero Clause BSD.</p>
 <p><b>Vos acquis :</b> chaque notion vue dans le parcours ou cliquée devient blanche et s’entoure d’un anneau. Seules restent éclairées les liaisons entre vos acquis, et celles qui partent de la notion affichée vers les notions sur lesquelles elle s’appuie. Le blanc n’est pas le seul repère : l’anneau marque aussi les acquis, comme le demandent les règles d’accessibilité du web WCAG (critère 1.4.1 : une information ne doit pas passer par la couleur seule).</p>
 <p class="src">Notions : celles que le <a href="https://docs.python.org/fr/3.14/tutorial/index.html">tutoriel officiel</a> met en italique quand il les présente, celles des titres de ses sections, « commentaire » tiré de son index, et six mots que le cours emploie partout (variable, valeur, expression, instruction, boucle, condition). Définitions : rédigées en français d’après les explications du tutoriel ; chacune indique le chapitre où la notion apparaît. Liaisons : notions de la liste nommées dans chaque définition. Tutoriel © Python Software Foundation, sous licence Python Software Foundation License Version 2.</p>
 </div>
@@ -119,7 +121,818 @@ footer a{color:inherit}
 <button type="button" id="raz" aria-label="Recommencer">↺<span class="txt"> Recommencer</span></button>
 </nav>
 
-<div id="defs"><div data-id="a0"><b><span class="etape">Étape 51</span> langage de très haut niveau</b><p>Langage qui possède nativement des types de données très évolués, comme des tableaux dont la taille peut changer, ou les dictionnaires. C&#x27;est le cas de Python.</p><p class="cours">S’appuie sur : dictionnaire (50)</p><p class="cours">Dans le cours : 1. Mise en bouche</p></div><div data-id="a1"><b><span class="etape">Étape 60</span> extensible</b><p>Se dit de Python parce qu&#x27;on peut ajouter à l&#x27;interpréteur une nouvelle fonction ou un nouveau module écrit en C.</p><p class="cours">S’appuie sur : interpréteur (1), fonction (25), module (59)</p><p class="cours">Dans le cours : 1. Mise en bouche</p></div><div data-id="a2"><b><span class="etape">Étape 1</span> interpréteur</b><p>Programme qui lit et exécute le code Python. On le lance en tapant python3.14 ; il fonctionne en mode interactif ou exécute un script.</p><p class="cours">S’appuie sur : mode interactif (16, <i>plus loin</i>), script (57, <i>plus loin</i>)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a3"><b><span class="etape">Étape 15</span> commande</b><p>Instructions Python passées directement à l&#x27;interpréteur avec python -c, de préférence entre guillemets simples.</p><p class="cours">S’appuie sur : interpréteur (1), instruction (14)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a4"><b><span class="etape">Étape 57</span> script</b><p>Fichier de code Python que l&#x27;interpréteur lit et exécute quand on lui donne son nom en argument.</p><p class="cours">S’appuie sur : interpréteur (1), argument (3), fichier (56)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a5"><b><span class="etape">Étape 3</span> argument</b><p>Valeur donnée au moment de l&#x27;appel : à l&#x27;interpréteur, après le nom du script (on la retrouve dans sys.argv), ou à une fonction, entre ses parenthèses.</p><p class="cours">S’appuie sur : interpréteur (1), valeur (2), fonction (25, <i>plus loin</i>), script (57, <i>plus loin</i>)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a6"><b><span class="etape">Étape 16</span> mode interactif</b><p>Fonctionnement de l&#x27;interpréteur quand il lit les commandes depuis un terminal : il demande chaque commande avec le prompt primaire, et les lignes de continuation avec le prompt secondaire.</p><p class="cours">S’appuie sur : interpréteur (1), commande (15), prompt primaire (17, <i>plus loin</i>), prompt secondaire (27, <i>plus loin</i>)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a7"><b><span class="etape">Étape 17</span> prompt primaire</b><p>Invite &gt;&gt;&gt; par laquelle l&#x27;interpréteur, en mode interactif, demande la commande suivante.</p><p class="cours">S’appuie sur : interpréteur (1), commande (15), mode interactif (16)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a8"><b><span class="etape">Étape 27</span> prompt secondaire</b><p>Invite ... que l&#x27;interpréteur affiche en mode interactif pour les lignes de continuation, par exemple dans le corps d&#x27;une boucle.</p><p class="cours">S’appuie sur : interpréteur (1), mode interactif (16), boucle (19), corps (26)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a9"><b><span class="etape">Étape 58</span> encodage du code source</b><p>Façon dont les caractères d&#x27;un fichier source sont enregistrés. Par défaut, Python considère que ses fichiers sont en UTF-8 ; un autre encodage se déclare par un commentaire spécial en première ligne.</p><p class="cours">S’appuie sur : commentaire (8), fichier (56)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a10"><b><span class="etape">Étape 8</span> commentaire</b><p>Texte qui commence par # et va jusqu&#x27;à la fin de la ligne. Python l&#x27;ignore ; un # placé dans une chaîne de caractères n&#x27;est pas un commentaire.</p><p class="cours">S’appuie sur : chaîne de caractères (7)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a11"><b><span class="etape">Étape 2</span> valeur</b><p>Résultat qu&#x27;affiche l&#x27;interpréteur quand on lui donne une expression à calculer, comme 4 pour 2 + 2.</p><p class="cours">S’appuie sur : interpréteur (1), expression (4, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a12"><b><span class="etape">Étape 4</span> expression</b><p>Calcul que l&#x27;on donne à l&#x27;interpréteur et dont il affiche la valeur, écrit avec des opérateurs (+, -, *, /) et des parenthèses pour regrouper.</p><p class="cours">S’appuie sur : interpréteur (1), valeur (2)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a13"><b><span class="etape">Étape 5</span> variable</b><p>Nom auquel on affecte une valeur avec le signe =. Utiliser une variable qui n&#x27;a jamais reçu de valeur provoque une erreur.</p><p class="cours">S’appuie sur : valeur (2)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a14"><b><span class="etape">Étape 6</span> nombre</b><p>Valeur numérique : les entiers, comme 2 ou 20, sont de type int, et les décimaux, comme 5.0, sont de type float.</p><p class="cours">S’appuie sur : valeur (2)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a15"><b><span class="etape">Étape 7</span> chaîne de caractères</b><p>Texte écrit entre guillemets simples ou doubles. C&#x27;est un exemple de type séquence : on peut lire un caractère par son indice ou extraire une tranche.</p><p class="cours">S’appuie sur : type séquence (10, <i>plus loin</i>), tranche (12, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a16"><b><span class="etape">Étape 9</span> chaîne brute</b><p>Chaîne de caractères préfixée par r, dans laquelle les caractères précédés d&#x27;un \ ne sont pas interprétés comme spéciaux.</p><p class="cours">S’appuie sur : chaîne de caractères (7)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a17"><b><span class="etape">Étape 10</span> type séquence</b><p>Type dont les éléments sont rangés dans un ordre et accessibles par leur position, comme les chaînes de caractères et les listes.</p><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a18"><b><span class="etape">Étape 11</span> liste</b><p>Type de données combiné, le plus souple : une suite de valeurs séparées par des virgules, entre crochets. Une liste est un type séquence que l&#x27;on peut modifier.</p><p class="cours">S’appuie sur : valeur (2), type séquence (10)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a19"><b><span class="etape">Étape 12</span> tranche</b><p>Partie d&#x27;une séquence obtenue en « tranchant », par exemple mot[0:2] : on obtient une sous-chaîne d&#x27;une chaîne de caractères, ou une nouvelle liste.</p><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), séquence (41, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a20"><b><span class="etape">Étape 18</span> affectation multiple</b><p>Affectation de plusieurs variables en une seule instruction, comme a, b = 0, 1. Toutes les expressions de droite sont évaluées avant l&#x27;affectation.</p><p class="cours">S’appuie sur : expression (4), variable (5), instruction (14)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a21"><b><span class="etape">Étape 19</span> boucle</b><p>Instruction qui répète un bloc d&#x27;instructions. La boucle while s&#x27;exécute tant que sa condition reste vraie ; son corps est indenté.</p><p class="cours">S’appuie sur : condition (13), instruction (14), corps (26, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a22"><b><span class="etape">Étape 13</span> condition</b><p>Expression dont on teste la vérité, par exemple a &lt; 10. Un nombre différent de zéro est vrai, zéro est faux ; une séquence non vide est vraie, une séquence vide est fausse.</p><p class="cours">S’appuie sur : expression (4), nombre (6), séquence (41, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a23"><b><span class="etape">Étape 26</span> corps</b><p>Bloc d&#x27;instructions qui dépend d&#x27;une autre instruction, comme le corps d&#x27;une boucle ou d&#x27;une fonction. Il est marqué par l&#x27;indentation.</p><p class="cours">S’appuie sur : instruction (14), boucle (19), indentation (20), fonction (25)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a24"><b><span class="etape">Étape 20</span> indentation</b><p>Décalage du début des lignes, avec des espaces ou une tabulation. C&#x27;est ainsi que Python regroupe des instructions : toutes les lignes d&#x27;un même bloc ont la même indentation.</p><p class="cours">S’appuie sur : instruction (14)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a25"><b><span class="etape">Étape 14</span> instruction</b><p>Élément d&#x27;un programme qui demande une action, comme une affectation, une boucle while ou une instruction if.</p><p class="cours">S’appuie sur : boucle (19, <i>plus loin</i>), instruction if (21, <i>plus loin</i>)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a26"><b><span class="etape">Étape 21</span> instruction if</b><p>Instruction qui n&#x27;exécute un bloc que si une condition est vraie ; elle peut être suivie de parties elif et d&#x27;une partie else.</p><p class="cours">S’appuie sur : condition (13), instruction (14), elif (22, <i>plus loin</i>)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a27"><b><span class="etape">Étape 22</span> elif</b><p>Raccourci pour « else if » dans une instruction if : il évite un niveau d&#x27;indentation, et une suite if … elif … elif remplace le switch d&#x27;autres langages.</p><p class="cours">S’appuie sur : indentation (20), instruction if (21)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a28"><b><span class="etape">Étape 42</span> instruction for</b><p>Boucle qui parcourt les éléments d&#x27;une séquence, comme une liste ou une chaîne de caractères, dans leur ordre d&#x27;apparition.</p><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), boucle (19), séquence (41)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a29"><b><span class="etape">Étape 43</span> fonction range()</b><p>Fonction native qui génère une suite arithmétique de nombres, pratique pour une instruction for qui doit parcourir une suite de nombres.</p><p class="cours">S’appuie sur : nombre (6), fonction (25), instruction for (42)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a30"><b><span class="etape">Étape 44</span> break et continue</b><p>break interrompt la boucle for ou while la plus profonde ; continue passe directement à l&#x27;itération suivante de la boucle.</p><p class="cours">S’appuie sur : boucle (19), instruction for (42)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a31"><b><span class="etape">Étape 45</span> clause else des boucles</b><p>Partie else placée après une boucle for ou while : elle s&#x27;exécute quand la boucle se termine sans avoir été interrompue par break.</p><p class="cours">S’appuie sur : boucle (19), instruction for (42)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a32"><b><span class="etape">Étape 28</span> instruction pass</b><p>Instruction qui ne fait rien : elle sert quand la syntaxe demande une instruction mais qu&#x27;aucune action n&#x27;est nécessaire, par exemple dans un corps encore vide.</p><p class="cours">S’appuie sur : instruction (14), corps (26)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a33"><b><span class="etape">Étape 23</span> instruction match</b><p>Instruction qui prend une expression et compare sa valeur à des motifs successifs, placés dans des blocs case ; seul le premier motif qui correspond est exécuté.</p><p class="cours">S’appuie sur : valeur (2), expression (4), instruction (14)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a34"><b><span class="etape">Étape 24</span> joker</b><p>Le nom _ dans un motif de l&#x27;instruction match : il correspond à tout, et sert donc de dernier cas.</p><p class="cours">S’appuie sur : instruction match (23)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a35"><b><span class="etape">Étape 25</span> fonction</b><p>Bloc de code nommé que l&#x27;on appelle avec des arguments entre parenthèses, et qui renvoie une valeur. Python fournit des fonctions natives, et on crée les siennes avec une définition de fonction.</p><p class="cours">S’appuie sur : valeur (2), argument (3), définition de fonction (29, <i>plus loin</i>)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a36"><b><span class="etape">Étape 29</span> définition de fonction</b><p>Instruction introduite par le mot-clé def, suivie du nom de la fonction et de ses paramètres entre parenthèses ; le corps de la fonction commence à la ligne suivante, avec une indentation.</p><p class="cours">S’appuie sur : instruction (14), indentation (20), fonction (25), corps (26)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a37"><b><span class="etape">Étape 30</span> appel par référence d&#x27;objet</b><p>Façon dont Python transmet les arguments à une fonction : si un objet modifiable, comme une liste, est passé en argument, l&#x27;appelant voit les modifications faites par la fonction.</p><p class="cours">S’appuie sur : argument (3), liste (11), fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a38"><b><span class="etape">Étape 31</span> argument positionnel ou nommé</b><p>Paramètre d&#x27;une fonction que l&#x27;on peut transmettre soit par sa position, soit par son nom ; c&#x27;est le cas par défaut.</p><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a39"><b><span class="etape">Étape 32</span> argument positionnel uniquement</b><p>Paramètre d&#x27;une fonction placé avant un / : on ne peut le transmettre que par sa position, jamais par son nom.</p><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a40"><b><span class="etape">Étape 33</span> argument nommé uniquement</b><p>Paramètre d&#x27;une fonction placé après un * : on ne peut le transmettre que par son nom.</p><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a41"><b><span class="etape">Étape 34</span> docstring</b><p>Chaîne de caractères placée en première instruction d&#x27;une fonction : c&#x27;est sa chaîne de documentation, que des outils utilisent pour produire une documentation.</p><p class="cours">S’appuie sur : chaîne de caractères (7), instruction (14), fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a42"><b><span class="etape">Étape 35</span> style de codage</b><p>Façon d&#x27;écrire le code pour qu&#x27;il soit facile à lire. Le tutoriel recommande la PEP 8 : indentation de 4 espaces, lignes de 79 caractères au plus, commentaires sur leur propre ligne.</p><p class="cours">S’appuie sur : commentaire (8), indentation (20)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a43"><b><span class="etape">Étape 49</span> structure de données</b><p>Façon d&#x27;organiser plusieurs valeurs dans un même objet. Le chapitre 5 présente la liste, le n-uplet, l&#x27;ensemble et le dictionnaire.</p><p class="cours">S’appuie sur : valeur (2), liste (11), n-uplet (39), ensemble (48), dictionnaire (50, <i>plus loin</i>)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a44"><b><span class="etape">Étape 36</span> pile</b><p>Utilisation d&#x27;une liste où le dernier élément ajouté est le premier récupéré : on ajoute avec append() et on retire avec pop().</p><p class="cours">S’appuie sur : liste (11)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a45"><b><span class="etape">Étape 37</span> file</b><p>Utilisation où le premier élément ajouté est le premier récupéré. Une liste convient mal, car retirer en début de liste est lent ; le tutoriel conseille collections.deque.</p><p class="cours">S’appuie sur : liste (11)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a46"><b><span class="etape">Étape 46</span> liste en compréhension</b><p>Écriture concise pour construire une liste, en appliquant une opération à chaque élément d&#x27;une autre séquence, ou en ne gardant que les éléments qui respectent une condition.</p><p class="cours">S’appuie sur : liste (11), condition (13), séquence (41)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a47"><b><span class="etape">Étape 38</span> instruction del</b><p>Instruction qui retire un élément d&#x27;une liste à partir de son indice, ou une tranche ; elle peut aussi supprimer une variable.</p><p class="cours">S’appuie sur : variable (5), liste (11), tranche (12), instruction (14)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a48"><b><span class="etape">Étape 39</span> n-uplet</b><p>Autre type séquence standard (tuple en anglais) : des valeurs séparées par des virgules, souvent entre parenthèses. Un n-uplet ne peut pas être modifié.</p><p class="cours">S’appuie sur : valeur (2), type séquence (10)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a49"><b><span class="etape">Étape 40</span> emballage de n-uplet</b><p>Regroupement de plusieurs valeurs dans un n-uplet, comme dans t = 12345, 54321, &#x27;hello!&#x27;.</p><p class="cours">S’appuie sur : valeur (2), n-uplet (39)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a50"><b><span class="etape">Étape 47</span> dissociation de séquence</b><p>Opération inverse de l&#x27;emballage de n-uplet : x, y, z = t affecte chaque élément de la séquence à une variable. Il faut autant de variables que d&#x27;éléments.</p><p class="cours">S’appuie sur : variable (5), emballage de n-uplet (40), séquence (41)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a51"><b><span class="etape">Étape 41</span> séquence</b><p>Famille de types qui partagent l&#x27;accès par indice et les tranches, comme la liste, la chaîne de caractères et le n-uplet.</p><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), tranche (12), n-uplet (39)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a52"><b><span class="etape">Étape 48</span> ensemble</b><p>Collection non ordonnée sans doublons. Elle permet de tester l&#x27;appartenance, de supprimer les doublons, et de calculer unions, intersections et différences.</p><p class="cours">S’appuie sur : aucune autre notion.</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a53"><b><span class="etape">Étape 50</span> dictionnaire</b><p>Structure de données qui associe des clés uniques à des valeurs : une suite de paires clé-valeur entre accolades.</p><p class="cours">S’appuie sur : valeur (2), structure de données (49), paire clé-valeur (52, <i>plus loin</i>)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a54"><b><span class="etape">Étape 52</span> paire clé-valeur</b><p>Élément d&#x27;un dictionnaire : une clé, qui doit être unique, et la valeur qui lui est associée, écrites clé: valeur.</p><p class="cours">S’appuie sur : valeur (2), dictionnaire (50)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a55"><b><span class="etape">Étape 53</span> évaluation en circuit court</b><p>Comportement des opérateurs and et or : leurs arguments sont évalués de gauche à droite, et l&#x27;évaluation s&#x27;arrête dès que le résultat de la condition est connu.</p><p class="cours">S’appuie sur : argument (3), condition (13)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a56"><b><span class="etape">Étape 54</span> comparaison lexicographique</b><p>Façon de comparer deux séquences : on compare leurs premiers éléments, puis les suivants s&#x27;ils sont égaux, et ainsi de suite, comme pour ranger des mots par ordre alphabétique.</p><p class="cours">S’appuie sur : séquence (41)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a57"><b><span class="etape">Étape 59</span> module</b><p>Fichier qui contient des définitions Python ; on peut importer ces définitions dans un autre module, dans un script ou en mode interactif.</p><p class="cours">S’appuie sur : mode interactif (16), fichier (56), script (57)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a58"><b><span class="etape">Étape 61</span> __main__</b><p>Nom du module principal : celui qui contient les variables et les définitions quand on exécute un script ou en mode interactif.</p><p class="cours">S’appuie sur : variable (5), mode interactif (16), script (57), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a59"><b><span class="etape">Étape 62</span> paquet</b><p>Façon d&#x27;organiser plusieurs modules sous un nom commun, avec des noms à points comme A.B ; c&#x27;est un dossier de modules.</p><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a60"><b><span class="etape">Étape 63</span> chemin de recherche des modules</b><p>Liste de dossiers, sys.path, où l&#x27;interpréteur cherche un module à importer quand il ne fait pas partie des modules intégrés.</p><p class="cours">S’appuie sur : interpréteur (1), liste (11), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a61"><b><span class="etape">Étape 64</span> fichier Python compilé</b><p>Version compilée d&#x27;un module que Python garde en cache dans un fichier .pyc du dossier __pycache__, pour accélérer son chargement.</p><p class="cours">S’appuie sur : fichier (56), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a62"><b><span class="etape">Étape 65</span> fonction dir()</b><p>Fonction native qui donne la liste des noms définis par un module, sous forme de chaînes de caractères.</p><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), fonction (25), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a63"><b><span class="etape">Étape 66</span> bibliothèque standard</b><p>Bibliothèque de modules standards fournie avec Python : certains sont intégrés à l&#x27;interpréteur, d&#x27;autres s&#x27;importent au besoin.</p><p class="cours">S’appuie sur : interpréteur (1), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a64"><b><span class="etape">Étape 85</span> formatage</b><p>Mise en forme d&#x27;une valeur pour l&#x27;afficher : avec une f-string, avec la méthode str.format(), ou en assemblant soi-même des chaînes de caractères.</p><p class="cours">S’appuie sur : valeur (2), chaîne de caractères (7), f-string (55), méthode (84)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a65"><b><span class="etape">Étape 55</span> f-string</b><p>Chaîne de caractères préfixée par f ou F, dans laquelle on écrit des expressions entre { et } ; leur valeur est insérée dans le texte.</p><p class="cours">S’appuie sur : valeur (2), expression (4), chaîne de caractères (7)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a66"><b><span class="etape">Étape 56</span> fichier</b><p>Endroit où l&#x27;on sauvegarde des données pour une utilisation future. La fonction open() l&#x27;ouvre et renvoie un objet fichier.</p><p class="cours">S’appuie sur : fonction (25), objet fichier (67, <i>plus loin</i>)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a67"><b><span class="etape">Étape 67</span> objet fichier</b><p>Objet renvoyé par open(nom, mode, encoding=None), avec lequel on lit et écrit dans un fichier.</p><p class="cours">S’appuie sur : fichier (56)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a68"><b><span class="etape">Étape 68</span> mode d&#x27;ouverture</b><p>Deuxième argument de open() : &#x27;r&#x27; pour lire un fichier, &#x27;w&#x27; pour y écrire en l&#x27;écrasant, &#x27;a&#x27; pour y ajouter des données ; b ouvre le fichier en binaire.</p><p class="cours">S’appuie sur : argument (3), fichier (56)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a69"><b><span class="etape">Étape 69</span> JSON</b><p>Format répandu de représentation et d&#x27;échange de données ; le module json transforme des données Python en chaîne de caractères, et inversement.</p><p class="cours">S’appuie sur : chaîne de caractères (7), module (59)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a70"><b><span class="etape">Étape 70</span> erreur de syntaxe</b><p>Erreur détectée quand Python analyse le code, avant de l&#x27;exécuter ; l&#x27;interpréteur indique la ligne fautive et l&#x27;endroit où l&#x27;erreur a été repérée.</p><p class="cours">S’appuie sur : interpréteur (1)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a71"><b><span class="etape">Étape 71</span> exception</b><p>Erreur détectée pendant l&#x27;exécution, alors que le code est syntaxiquement correct, comme une division par zéro.</p><p class="cours">S’appuie sur : aucune autre notion.</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a72"><b><span class="etape">Étape 72</span> clause try</b><p>Instructions placées entre try et except : elles sont exécutées en premier, et si une exception survient, la clause except correspondante prend le relais.</p><p class="cours">S’appuie sur : instruction (14), exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a73"><b><span class="etape">Étape 73</span> gestion des exceptions</b><p>Interception d&#x27;une exception avec try et except, pour que le programme réagisse au lieu de s&#x27;arrêter. Il vaut mieux préciser les types d&#x27;exception à gérer.</p><p class="cours">S’appuie sur : exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a74"><b><span class="etape">Étape 74</span> exception non gérée</b><p>Exception qu&#x27;aucune clause except n&#x27;intercepte : l&#x27;exécution s&#x27;arrête avec un message d&#x27;erreur.</p><p class="cours">S’appuie sur : exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a75"><b><span class="etape">Étape 75</span> déclenchement d&#x27;exception</b><p>Utilisation de l&#x27;instruction raise pour déclencher volontairement une exception précise.</p><p class="cours">S’appuie sur : instruction (14), exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a76"><b><span class="etape">Étape 76</span> chaînage d&#x27;exceptions</b><p>Lien entre deux exceptions : raise … from … indique qu&#x27;une exception est la conséquence directe d&#x27;une autre, et les deux apparaissent dans le message.</p><p class="cours">S’appuie sur : exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a77"><b><span class="etape">Étape 77</span> action de nettoyage</b><p>Instructions de la clause finally d&#x27;une instruction try : elles s&#x27;exécutent dans tous les cas, qu&#x27;une exception soit survenue ou non.</p><p class="cours">S’appuie sur : instruction (14), exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a78"><b><span class="etape">Étape 78</span> classe</b><p>Moyen de réunir des données et des fonctionnalités : créer une classe crée un nouveau type d&#x27;objet, dont on peut construire des instances.</p><p class="cours">S’appuie sur : instance (81, <i>plus loin</i>)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a79"><b><span class="etape">Étape 80</span> objet classe</b><p>Objet créé à la fin de la définition d&#x27;une classe ; il donne accès aux attributs de la classe et sert à l&#x27;instanciation.</p><p class="cours">S’appuie sur : classe (78), attribut (79), instanciation (82, <i>plus loin</i>)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a80"><b><span class="etape">Étape 81</span> instance</b><p>Objet construit à partir d&#x27;une classe. Chaque instance a ses propres attributs, qui définissent son état, et des méthodes pour le modifier.</p><p class="cours">S’appuie sur : classe (78), attribut (79), méthode (84, <i>plus loin</i>)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a81"><b><span class="etape">Étape 82</span> instanciation</b><p>Création d&#x27;une instance en appelant l&#x27;objet classe comme une fonction sans paramètre, par exemple x = MaClasse().</p><p class="cours">S’appuie sur : fonction (25), objet classe (80), instance (81)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a82"><b><span class="etape">Étape 79</span> attribut</b><p>Tout nom qui suit un point : dans z.real, real est un attribut de l&#x27;objet z. Les noms d&#x27;un module sont aussi des attributs.</p><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a83"><b><span class="etape">Étape 83</span> attribut donnée</b><p>Attribut d&#x27;une instance qui contient une valeur, comme une variable propre à cette instance ; il apparaît dès qu&#x27;on lui affecte une valeur.</p><p class="cours">S’appuie sur : valeur (2), variable (5), attribut (79), instance (81)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a84"><b><span class="etape">Étape 84</span> méthode</b><p>Fonction qui « appartient » à un objet : c&#x27;est la deuxième sorte d&#x27;attribut d&#x27;une instance, après l&#x27;attribut donnée.</p><p class="cours">S’appuie sur : fonction (25), attribut (79), instance (81), attribut donnée (83)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a85"><b><span class="etape">Étape 86</span> objet méthode</b><p>Ce que l&#x27;on obtient en lisant une méthode sur une instance, comme x.f : la fonction de la classe, liée à cette instance.</p><p class="cours">S’appuie sur : fonction (25), classe (78), instance (81), méthode (84)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a86"><b><span class="etape">Étape 87</span> espace de nommage</b><p>Table de correspondance entre des noms et des objets, comme les noms globaux d&#x27;un module ou les noms locaux d&#x27;une fonction.</p><p class="cours">S’appuie sur : fonction (25), module (59)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a87"><b><span class="etape">Étape 88</span> portée</b><p>Zone du texte d&#x27;un programme où un espace de nommage est directement accessible, c&#x27;est-à-dire où l&#x27;on peut utiliser un nom sans préfixe.</p><p class="cours">S’appuie sur : espace de nommage (87)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a88"><b><span class="etape">Étape 89</span> variable locale</b><p>Variable affectée dans une fonction : elle appartient à la portée de la fonction, sauf si nonlocal ou global indique le contraire.</p><p class="cours">S’appuie sur : variable (5), fonction (25), portée (88)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a89"><b><span class="etape">Étape 90</span> héritage</b><p>Mécanisme par lequel une classe dérivée reprend les attributs et les méthodes d&#x27;une ou plusieurs classes de base, et peut redéfinir ses propres méthodes.</p><p class="cours">S’appuie sur : classe (78), attribut (79), méthode (84)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a90"><b><span class="etape">Étape 91</span> ordre de résolution des méthodes</b><p>Ordre dans lequel Python cherche une méthode ou un attribut parmi les classes de base, en cas d&#x27;héritage multiple (MRO en anglais).</p><p class="cours">S’appuie sur : classe (78), attribut (79), méthode (84), héritage (90)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a91"><b><span class="etape">Étape 92</span> variable privée</b><p>Variable d&#x27;une instance qu&#x27;on ne devrait utiliser que de l&#x27;intérieur de l&#x27;objet : par convention, son nom commence par un tiret bas, comme _spam ; rien n&#x27;empêche vraiment d&#x27;y accéder.</p><p class="cours">S’appuie sur : variable (5), instance (81)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a92"><b><span class="etape">Étape 93</span> itérateur</b><p>Objet qui donne les éléments d&#x27;un conteneur un par un. L&#x27;instruction for appelle iter() pour l&#x27;obtenir, puis demande chaque élément jusqu&#x27;à l&#x27;exception StopIteration.</p><p class="cours">S’appuie sur : instruction for (42), exception (71)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a93"><b><span class="etape">Étape 94</span> générateur</b><p>Outil simple pour créer des itérateurs : on l&#x27;écrit comme une fonction, mais il utilise yield pour renvoyer ses valeurs, et reprend là où il s&#x27;était arrêté.</p><p class="cours">S’appuie sur : valeur (2), fonction (25), itérateur (93)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a94"><b><span class="etape">Étape 95</span> expression génératrice</b><p>Générateur simple écrit comme une liste en compréhension, mais entre parenthèses, par exemple sum(i * i for i in range(10)).</p><p class="cours">S’appuie sur : liste en compréhension (46), générateur (94)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a95"><b><span class="etape">Étape 96</span> entrée et sortie standard</b><p>Les flux stdin, stdout et stderr, accessibles par le module sys ; stderr sert aux messages d&#x27;erreur, qui restent visibles même si stdout est redirigé.</p><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 10. Survol de la bibliothèque standard</p></div><div data-id="a96"><b><span class="etape">Étape 97</span> ramasse-miettes</b><p>Mécanisme qui libère la mémoire des objets devenus inutiles ; Python compte les références et utilise le ramasse-miettes pour éliminer les cycles.</p><p class="cours">S’appuie sur : aucune autre notion.</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a97"><b><span class="etape">Étape 98</span> tas</b><p>Liste organisée par le module heapq pour que son plus petit élément soit toujours en première position (indice 0).</p><p class="cours">S’appuie sur : liste (11), module (59)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a98"><b><span class="etape">Étape 99</span> verrou</b><p>Outil de synchronisation du module threading, qui coordonne plusieurs fils d&#x27;exécution partageant des données.</p><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a99"><b><span class="etape">Étape 100</span> sémaphore</b><p>Autre outil de synchronisation du module threading, à côté du verrou et des événements.</p><p class="cours">S’appuie sur : module (59), verrou (99)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a100"><b><span class="etape">Étape 101</span> fonction de rappel</b><p>Fonction appelée automatiquement quand un événement se produit, par exemple quand un objet référencé faiblement est supprimé.</p><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a101"><b><span class="etape">Étape 102</span> gabarit</b><p>Texte à trous, créé avec la classe string.Template, que des non-développeurs peuvent remplir sans modifier le programme.</p><p class="cours">S’appuie sur : classe (78)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a102"><b><span class="etape">Étape 103</span> environnement virtuel</b><p>Dossier autonome qui contient une installation de Python et des paquets supplémentaires, pour qu&#x27;une application ait les versions dont elle a besoin.</p><p class="cours">S’appuie sur : paquet (62)</p><p class="cours">Dans le cours : 12. Environnements virtuels et paquets</p></div><div data-id="a103"><b><span class="etape">Étape 105</span> pip</b><p>Programme qui installe, met à jour et supprime des paquets ; par défaut, il les prend sur le Python Package Index.</p><p class="cours">S’appuie sur : paquet (62), Python Package Index (104)</p><p class="cours">Dans le cours : 12. Environnements virtuels et paquets</p></div><div data-id="a104"><b><span class="etape">Étape 104</span> Python Package Index</b><p>Catalogue en ligne (pypi.org) de paquets et de modules Python, alimenté par les utilisateurs.</p><p class="cours">S’appuie sur : module (59), paquet (62)</p><p class="cours">Dans le cours : 13. Pour aller plus loin</p></div><div data-id="a105"><b><span class="etape">Étape 106</span> édition interactive</b><p>Possibilité, dans l&#x27;interpréteur interactif, de modifier la ligne en cours de saisie, comme dans les shells Bash ou Korn.</p><p class="cours">S’appuie sur : interpréteur (1)</p><p class="cours">Dans le cours : 14. Édition interactive des entrées et substitution d’historique</p></div><div data-id="a106"><b><span class="etape">Étape 107</span> historique</b><p>Liste des lignes déjà saisies dans l&#x27;interpréteur interactif, que l&#x27;on peut rappeler et modifier.</p><p class="cours">S’appuie sur : interpréteur (1), liste (11)</p><p class="cours">Dans le cours : 14. Édition interactive des entrées et substitution d’historique</p></div><div data-id="a107"><b><span class="etape">Étape 108</span> complétion automatique</b><p>Complétion des noms de variables et de modules par la touche Tab dans l&#x27;interpréteur interactif.</p><p class="cours">S’appuie sur : interpréteur (1), variable (5), module (59)</p><p class="cours">Dans le cours : 14. Édition interactive des entrées et substitution d’historique</p></div><div data-id="a108"><b><span class="etape">Étape 109</span> nombre à virgule flottante</b><p>Nombre décimal tel que l&#x27;ordinateur le stocke : en fractions binaires, ce qui n&#x27;est qu&#x27;une approximation pour la plupart des fractions décimales.</p><p class="cours">S’appuie sur : nombre (6)</p><p class="cours">Dans le cours : 15. Floating-Point Arithmetic: Issues and Limitations</p></div><div data-id="a109"><b><span class="etape">Étape 110</span> erreur de représentation</b><p>Écart dû au fait que la plupart des fractions décimales ne peuvent pas être représentées exactement en binaire, comme 0.1 dans un nombre à virgule flottante.</p><p class="cours">S’appuie sur : nombre à virgule flottante (109)</p><p class="cours">Dans le cours : 15. Floating-Point Arithmetic: Issues and Limitations</p></div></div>
+<div id="defs"><div data-id="a0"><b><span class="etape">Étape 51</span> langage de très haut niveau</b><p>Langage qui possède nativement des types de données très évolués, comme des tableaux dont la taille peut changer, ou les dictionnaires. C&#x27;est le cas de Python.</p><p class="cours">S’appuie sur : dictionnaire (50)</p><p class="cours">Dans le cours : 1. Mise en bouche</p></div><div data-id="a1"><b><span class="etape">Étape 60</span> extensible</b><p>Se dit de Python parce qu&#x27;on peut ajouter à l&#x27;interpréteur une nouvelle fonction ou un nouveau module écrit en C.</p><p class="cours">S’appuie sur : interpréteur (1), fonction (25), module (59)</p><p class="cours">Dans le cours : 1. Mise en bouche</p></div><div data-id="a2"><b><span class="etape">Étape 1</span> interpréteur</b><p>Programme qui lit et exécute le code Python. On le lance en tapant python3.14 ; il fonctionne en mode interactif ou exécute un script.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>python3.14</code></pre><p class="cours">S’appuie sur : mode interactif (16, <i>plus loin</i>), script (57, <i>plus loin</i>)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a3"><b><span class="etape">Étape 15</span> commande</b><p>Instructions Python passées directement à l&#x27;interpréteur avec python -c, de préférence entre guillemets simples.</p><p class="cours">S’appuie sur : interpréteur (1), instruction (14)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a4"><b><span class="etape">Étape 57</span> script</b><p>Fichier de code Python que l&#x27;interpréteur lit et exécute quand on lui donne son nom en argument.</p><p class="cours">S’appuie sur : interpréteur (1), argument (3), fichier (56)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a5"><b><span class="etape">Étape 3</span> argument</b><p>Valeur donnée au moment de l&#x27;appel : à l&#x27;interpréteur, après le nom du script (on la retrouve dans sys.argv), ou à une fonction, entre ses parenthèses.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; def fib(n):    # write Fibonacci series less than n
+...     &quot;&quot;&quot;Print a Fibonacci series less than n.&quot;&quot;&quot;
+...     a, b = 0, 1
+...     while a &lt; n:
+...         print(a, end=&#x27; &#x27;)
+...         a, b = b, a+b
+...     print()
+...
+&gt;&gt;&gt; # Now call the function we just defined:
+&gt;&gt;&gt; fib(2000)
+0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597</code></pre><p class="cours">S’appuie sur : interpréteur (1), valeur (2), fonction (25, <i>plus loin</i>), script (57, <i>plus loin</i>)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a6"><b><span class="etape">Étape 16</span> mode interactif</b><p>Fonctionnement de l&#x27;interpréteur quand il lit les commandes depuis un terminal : il demande chaque commande avec le prompt primaire, et les lignes de continuation avec le prompt secondaire.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>$ python3.14
+Python 3.14 (default, April 4 2024, 09:25:04)
+[GCC 10.2.0] on linux
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt;</code></pre><p class="cours">S’appuie sur : interpréteur (1), commande (15), prompt primaire (17, <i>plus loin</i>), prompt secondaire (27, <i>plus loin</i>)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a7"><b><span class="etape">Étape 17</span> prompt primaire</b><p>Invite &gt;&gt;&gt; par laquelle l&#x27;interpréteur, en mode interactif, demande la commande suivante.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>$ python3.14
+Python 3.14 (default, April 4 2024, 09:25:04)
+[GCC 10.2.0] on linux
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt;</code></pre><p class="cours">S’appuie sur : interpréteur (1), commande (15), mode interactif (16)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a8"><b><span class="etape">Étape 27</span> prompt secondaire</b><p>Invite ... que l&#x27;interpréteur affiche en mode interactif pour les lignes de continuation, par exemple dans le corps d&#x27;une boucle.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; the_world_is_flat = True
+&gt;&gt;&gt; if the_world_is_flat:
+...     print(&quot;Be careful not to fall off!&quot;)
+...
+Be careful not to fall off!</code></pre><p class="cours">S’appuie sur : interpréteur (1), mode interactif (16), boucle (19), corps (26)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a9"><b><span class="etape">Étape 58</span> encodage du code source</b><p>Façon dont les caractères d&#x27;un fichier source sont enregistrés. Par défaut, Python considère que ses fichiers sont en UTF-8 ; un autre encodage se déclare par un commentaire spécial en première ligne.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code># -*- coding: cp1252 -*-</code></pre><p class="cours">S’appuie sur : commentaire (8), fichier (56)</p><p class="cours">Dans le cours : 2. Mode d’emploi de l’interpréteur Python</p></div><div data-id="a10"><b><span class="etape">Étape 8</span> commentaire</b><p>Texte qui commence par # et va jusqu&#x27;à la fin de la ligne. Python l&#x27;ignore ; un # placé dans une chaîne de caractères n&#x27;est pas un commentaire.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code># this is the first comment
+spam = 1  # and this is the second comment
+          # ... and now a third!
+text = &quot;# This is not a comment because it&#x27;s inside quotes.&quot;</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a11"><b><span class="etape">Étape 2</span> valeur</b><p>Résultat qu&#x27;affiche l&#x27;interpréteur quand on lui donne une expression à calculer, comme 4 pour 2 + 2.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; 2 + 2
+4
+&gt;&gt;&gt; 50 - 5*6
+20
+&gt;&gt;&gt; (50 - 5*6) / 4
+5.0
+&gt;&gt;&gt; 8 / 5  # division always returns a floating-point number
+1.6</code></pre><p class="cours">S’appuie sur : interpréteur (1), expression (4, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a12"><b><span class="etape">Étape 4</span> expression</b><p>Calcul que l&#x27;on donne à l&#x27;interpréteur et dont il affiche la valeur, écrit avec des opérateurs (+, -, *, /) et des parenthèses pour regrouper.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; 2 + 2
+4
+&gt;&gt;&gt; 50 - 5*6
+20
+&gt;&gt;&gt; (50 - 5*6) / 4
+5.0
+&gt;&gt;&gt; 8 / 5  # division always returns a floating-point number
+1.6</code></pre><p class="cours">S’appuie sur : interpréteur (1), valeur (2)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a13"><b><span class="etape">Étape 5</span> variable</b><p>Nom auquel on affecte une valeur avec le signe =. Utiliser une variable qui n&#x27;a jamais reçu de valeur provoque une erreur.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; width = 20
+&gt;&gt;&gt; height = 5 * 9
+&gt;&gt;&gt; width * height
+900</code></pre><p class="cours">S’appuie sur : valeur (2)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a14"><b><span class="etape">Étape 6</span> nombre</b><p>Valeur numérique : les entiers, comme 2 ou 20, sont de type int, et les décimaux, comme 5.0, sont de type float.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; 17 / 3  # classic division returns a float
+5.666666666666667
+&gt;&gt;&gt;
+&gt;&gt;&gt; 17 // 3  # floor division discards the fractional part
+5
+&gt;&gt;&gt; 17 % 3  # the % operator returns the remainder of the division
+2
+&gt;&gt;&gt; 5 * 3 + 2  # floored quotient * divisor + remainder
+17</code></pre><p class="cours">S’appuie sur : valeur (2)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a15"><b><span class="etape">Étape 7</span> chaîne de caractères</b><p>Texte écrit entre guillemets simples ou doubles. C&#x27;est un exemple de type séquence : on peut lire un caractère par son indice ou extraire une tranche.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; &#x27;spam eggs&#x27;  # single quotes
+&#x27;spam eggs&#x27;
+&gt;&gt;&gt; &quot;Paris rabbit got your back :)! Yay!&quot;  # double quotes
+&#x27;Paris rabbit got your back :)! Yay!&#x27;
+&gt;&gt;&gt; &#x27;1975&#x27;  # digits and numerals enclosed in quotes are also strings
+&#x27;1975&#x27;</code></pre><p class="cours">S’appuie sur : type séquence (10, <i>plus loin</i>), tranche (12, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a16"><b><span class="etape">Étape 9</span> chaîne brute</b><p>Chaîne de caractères préfixée par r, dans laquelle les caractères précédés d&#x27;un \ ne sont pas interprétés comme spéciaux.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; print(&#x27;C:\this\name&#x27;)  # here \t means tab, \n means newline
+C:      his
+ame
+&gt;&gt;&gt; print(r&#x27;C:\this\name&#x27;)  # note the r before the quote
+C:\this\name</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a17"><b><span class="etape">Étape 10</span> type séquence</b><p>Type dont les éléments sont rangés dans un ordre et accessibles par leur position, comme les chaînes de caractères et les listes.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; word = &#x27;Python&#x27;
+&gt;&gt;&gt; word[0]  # character in position 0
+&#x27;P&#x27;
+&gt;&gt;&gt; word[5]  # character in position 5
+&#x27;n&#x27;</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a18"><b><span class="etape">Étape 11</span> liste</b><p>Type de données combiné, le plus souple : une suite de valeurs séparées par des virgules, entre crochets. Une liste est un type séquence que l&#x27;on peut modifier.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; squares = [1, 4, 9, 16, 25]
+&gt;&gt;&gt; squares
+[1, 4, 9, 16, 25]</code></pre><p class="cours">S’appuie sur : valeur (2), type séquence (10)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a19"><b><span class="etape">Étape 12</span> tranche</b><p>Partie d&#x27;une séquence obtenue en « tranchant », par exemple mot[0:2] : on obtient une sous-chaîne d&#x27;une chaîne de caractères, ou une nouvelle liste.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; word[0:2]  # characters from position 0 (included) to 2 (excluded)
+&#x27;Py&#x27;
+&gt;&gt;&gt; word[2:5]  # characters from position 2 (included) to 5 (excluded)
+&#x27;tho&#x27;</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), séquence (41, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a20"><b><span class="etape">Étape 18</span> affectation multiple</b><p>Affectation de plusieurs variables en une seule instruction, comme a, b = 0, 1. Toutes les expressions de droite sont évaluées avant l&#x27;affectation.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; # Fibonacci series:
+&gt;&gt;&gt; # the sum of two elements defines the next
+&gt;&gt;&gt; a, b = 0, 1
+&gt;&gt;&gt; while a &lt; 10:
+...     print(a)
+...     a, b = b, a+b
+...
+0
+1
+1
+2
+3
+5
+8</code></pre><p class="cours">S’appuie sur : expression (4), variable (5), instruction (14)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a21"><b><span class="etape">Étape 19</span> boucle</b><p>Instruction qui répète un bloc d&#x27;instructions. La boucle while s&#x27;exécute tant que sa condition reste vraie ; son corps est indenté.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; # Fibonacci series:
+&gt;&gt;&gt; # the sum of two elements defines the next
+&gt;&gt;&gt; a, b = 0, 1
+&gt;&gt;&gt; while a &lt; 10:
+...     print(a)
+...     a, b = b, a+b
+...
+0
+1
+1
+2
+3
+5
+8</code></pre><p class="cours">S’appuie sur : condition (13), instruction (14), corps (26, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a22"><b><span class="etape">Étape 13</span> condition</b><p>Expression dont on teste la vérité, par exemple a &lt; 10. Un nombre différent de zéro est vrai, zéro est faux ; une séquence non vide est vraie, une séquence vide est fausse.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; # Fibonacci series:
+&gt;&gt;&gt; # the sum of two elements defines the next
+&gt;&gt;&gt; a, b = 0, 1
+&gt;&gt;&gt; while a &lt; 10:
+...     print(a)
+...     a, b = b, a+b
+...
+0
+1
+1
+2
+3
+5
+8</code></pre><p class="cours">S’appuie sur : expression (4), nombre (6), séquence (41, <i>plus loin</i>)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a23"><b><span class="etape">Étape 26</span> corps</b><p>Bloc d&#x27;instructions qui dépend d&#x27;une autre instruction, comme le corps d&#x27;une boucle ou d&#x27;une fonction. Il est marqué par l&#x27;indentation.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; # Fibonacci series:
+&gt;&gt;&gt; # the sum of two elements defines the next
+&gt;&gt;&gt; a, b = 0, 1
+&gt;&gt;&gt; while a &lt; 10:
+...     print(a)
+...     a, b = b, a+b
+...
+0
+1
+1
+2
+3
+5
+8</code></pre><p class="cours">S’appuie sur : instruction (14), boucle (19), indentation (20), fonction (25)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a24"><b><span class="etape">Étape 20</span> indentation</b><p>Décalage du début des lignes, avec des espaces ou une tabulation. C&#x27;est ainsi que Python regroupe des instructions : toutes les lignes d&#x27;un même bloc ont la même indentation.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; # Fibonacci series:
+&gt;&gt;&gt; # the sum of two elements defines the next
+&gt;&gt;&gt; a, b = 0, 1
+&gt;&gt;&gt; while a &lt; 10:
+...     print(a)
+...     a, b = b, a+b
+...
+0
+1
+1
+2
+3
+5
+8</code></pre><p class="cours">S’appuie sur : instruction (14)</p><p class="cours">Dans le cours : 3. Introduction informelle à Python</p></div><div data-id="a25"><b><span class="etape">Étape 14</span> instruction</b><p>Élément d&#x27;un programme qui demande une action, comme une affectation, une boucle while ou une instruction if.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; # Fibonacci series:
+&gt;&gt;&gt; # the sum of two elements defines the next
+&gt;&gt;&gt; a, b = 0, 1
+&gt;&gt;&gt; while a &lt; 10:
+...     print(a)
+...     a, b = b, a+b
+...
+0
+1
+1
+2
+3
+5
+8</code></pre><p class="cours">S’appuie sur : boucle (19, <i>plus loin</i>), instruction if (21, <i>plus loin</i>)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a26"><b><span class="etape">Étape 21</span> instruction if</b><p>Instruction qui n&#x27;exécute un bloc que si une condition est vraie ; elle peut être suivie de parties elif et d&#x27;une partie else.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; x = int(input(&quot;Please enter an integer: &quot;))
+Please enter an integer: 42
+&gt;&gt;&gt; if x &lt; 0:
+...     x = 0
+...     print(&#x27;Negative changed to zero&#x27;)
+... elif x == 0:
+...     print(&#x27;Zero&#x27;)
+... elif x == 1:
+...     print(&#x27;Single&#x27;)
+... else:
+...     print(&#x27;More&#x27;)
+...
+More</code></pre><p class="cours">S’appuie sur : condition (13), instruction (14), elif (22, <i>plus loin</i>)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a27"><b><span class="etape">Étape 22</span> elif</b><p>Raccourci pour « else if » dans une instruction if : il évite un niveau d&#x27;indentation, et une suite if … elif … elif remplace le switch d&#x27;autres langages.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; x = int(input(&quot;Please enter an integer: &quot;))
+Please enter an integer: 42
+&gt;&gt;&gt; if x &lt; 0:
+...     x = 0
+...     print(&#x27;Negative changed to zero&#x27;)
+... elif x == 0:
+...     print(&#x27;Zero&#x27;)
+... elif x == 1:
+...     print(&#x27;Single&#x27;)
+... else:
+...     print(&#x27;More&#x27;)
+...
+More</code></pre><p class="cours">S’appuie sur : indentation (20), instruction if (21)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a28"><b><span class="etape">Étape 42</span> instruction for</b><p>Boucle qui parcourt les éléments d&#x27;une séquence, comme une liste ou une chaîne de caractères, dans leur ordre d&#x27;apparition.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; # Measure some strings:
+&gt;&gt;&gt; words = [&#x27;cat&#x27;, &#x27;window&#x27;, &#x27;defenestrate&#x27;]
+&gt;&gt;&gt; for w in words:
+...     print(w, len(w))
+...
+cat 3
+window 6
+defenestrate 12</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), boucle (19), séquence (41)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a29"><b><span class="etape">Étape 43</span> fonction range()</b><p>Fonction native qui génère une suite arithmétique de nombres, pratique pour une instruction for qui doit parcourir une suite de nombres.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; for i in range(5):
+...     print(i)
+...
+0
+1
+2
+3
+4</code></pre><p class="cours">S’appuie sur : nombre (6), fonction (25), instruction for (42)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a30"><b><span class="etape">Étape 44</span> break et continue</b><p>break interrompt la boucle for ou while la plus profonde ; continue passe directement à l&#x27;itération suivante de la boucle.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; for n in range(2, 10):
+...     for x in range(2, n):
+...         if n % x == 0:
+...             print(f&quot;{n} equals {x} * {n//x}&quot;)
+...             break
+...
+4 equals 2 * 2
+6 equals 2 * 3
+8 equals 2 * 4
+9 equals 3 * 3</code></pre><p class="cours">S’appuie sur : boucle (19), instruction for (42)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a31"><b><span class="etape">Étape 45</span> clause else des boucles</b><p>Partie else placée après une boucle for ou while : elle s&#x27;exécute quand la boucle se termine sans avoir été interrompue par break.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; for n in range(2, 10):
+...     for x in range(2, n):
+...         if n % x == 0:
+...             print(n, &#x27;equals&#x27;, x, &#x27;*&#x27;, n//x)
+...             break
+...     else:
+...         # loop fell through without finding a factor
+...         print(n, &#x27;is a prime number&#x27;)
+...
+2 is a prime number
+3 is a prime number
+4 equals 2 * 2
+5 is a prime number
+6 equals 2 * 3
+7 is a prime number
+8 equals 2 * 4
+9 equals 3 * 3</code></pre><p class="cours">S’appuie sur : boucle (19), instruction for (42)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a32"><b><span class="etape">Étape 28</span> instruction pass</b><p>Instruction qui ne fait rien : elle sert quand la syntaxe demande une instruction mais qu&#x27;aucune action n&#x27;est nécessaire, par exemple dans un corps encore vide.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; while True:
+...     pass  # Busy-wait for keyboard interrupt (Ctrl+C)
+...</code></pre><p class="cours">S’appuie sur : instruction (14), corps (26)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a33"><b><span class="etape">Étape 23</span> instruction match</b><p>Instruction qui prend une expression et compare sa valeur à des motifs successifs, placés dans des blocs case ; seul le premier motif qui correspond est exécuté.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def http_error(status):
+    match status:
+        case 400:
+            return &quot;Bad request&quot;
+        case 404:
+            return &quot;Not found&quot;
+        case 418:
+            return &quot;I&#x27;m a teapot&quot;
+        case _:
+            return &quot;Something&#x27;s wrong with the internet&quot;</code></pre><p class="cours">S’appuie sur : valeur (2), expression (4), instruction (14)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a34"><b><span class="etape">Étape 24</span> joker</b><p>Le nom _ dans un motif de l&#x27;instruction match : il correspond à tout, et sert donc de dernier cas.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def http_error(status):
+    match status:
+        case 400:
+            return &quot;Bad request&quot;
+        case 404:
+            return &quot;Not found&quot;
+        case 418:
+            return &quot;I&#x27;m a teapot&quot;
+        case _:
+            return &quot;Something&#x27;s wrong with the internet&quot;</code></pre><p class="cours">S’appuie sur : instruction match (23)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a35"><b><span class="etape">Étape 25</span> fonction</b><p>Bloc de code nommé que l&#x27;on appelle avec des arguments entre parenthèses, et qui renvoie une valeur. Python fournit des fonctions natives, et on crée les siennes avec une définition de fonction.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; def fib(n):    # write Fibonacci series less than n
+...     &quot;&quot;&quot;Print a Fibonacci series less than n.&quot;&quot;&quot;
+...     a, b = 0, 1
+...     while a &lt; n:
+...         print(a, end=&#x27; &#x27;)
+...         a, b = b, a+b
+...     print()
+...
+&gt;&gt;&gt; # Now call the function we just defined:
+&gt;&gt;&gt; fib(2000)
+0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597</code></pre><p class="cours">S’appuie sur : valeur (2), argument (3), définition de fonction (29, <i>plus loin</i>)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a36"><b><span class="etape">Étape 29</span> définition de fonction</b><p>Instruction introduite par le mot-clé def, suivie du nom de la fonction et de ses paramètres entre parenthèses ; le corps de la fonction commence à la ligne suivante, avec une indentation.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; def fib(n):    # write Fibonacci series less than n
+...     &quot;&quot;&quot;Print a Fibonacci series less than n.&quot;&quot;&quot;
+...     a, b = 0, 1
+...     while a &lt; n:
+...         print(a, end=&#x27; &#x27;)
+...         a, b = b, a+b
+...     print()
+...
+&gt;&gt;&gt; # Now call the function we just defined:
+&gt;&gt;&gt; fib(2000)
+0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597</code></pre><p class="cours">S’appuie sur : instruction (14), indentation (20), fonction (25), corps (26)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a37"><b><span class="etape">Étape 30</span> appel par référence d&#x27;objet</b><p>Façon dont Python transmet les arguments à une fonction : si un objet modifiable, comme une liste, est passé en argument, l&#x27;appelant voit les modifications faites par la fonction.</p><p class="cours">S’appuie sur : argument (3), liste (11), fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a38"><b><span class="etape">Étape 31</span> argument positionnel ou nommé</b><p>Paramètre d&#x27;une fonction que l&#x27;on peut transmettre soit par sa position, soit par son nom ; c&#x27;est le cas par défaut.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
+      -----------    ----------     ----------
+        |             |                  |
+        |        Positional or keyword   |
+        |                                - Keyword only
+         -- Positional only</code></pre><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a39"><b><span class="etape">Étape 32</span> argument positionnel uniquement</b><p>Paramètre d&#x27;une fonction placé avant un / : on ne peut le transmettre que par sa position, jamais par son nom.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
+      -----------    ----------     ----------
+        |             |                  |
+        |        Positional or keyword   |
+        |                                - Keyword only
+         -- Positional only</code></pre><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a40"><b><span class="etape">Étape 33</span> argument nommé uniquement</b><p>Paramètre d&#x27;une fonction placé après un * : on ne peut le transmettre que par son nom.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
+      -----------    ----------     ----------
+        |             |                  |
+        |        Positional or keyword   |
+        |                                - Keyword only
+         -- Positional only</code></pre><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a41"><b><span class="etape">Étape 34</span> docstring</b><p>Chaîne de caractères placée en première instruction d&#x27;une fonction : c&#x27;est sa chaîne de documentation, que des outils utilisent pour produire une documentation.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; def my_function():
+...     &quot;&quot;&quot;Do nothing, but document it.
+...
+...     No, really, it doesn&#x27;t do anything:
+...
+...         &gt;&gt;&gt; my_function()
+...         &gt;&gt;&gt;
+...     &quot;&quot;&quot;
+...     pass
+...
+&gt;&gt;&gt; print(my_function.__doc__)
+Do nothing, but document it.
+
+No, really, it doesn&#x27;t do anything:
+
+    &gt;&gt;&gt; my_function()
+    &gt;&gt;&gt;</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7), instruction (14), fonction (25)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a42"><b><span class="etape">Étape 35</span> style de codage</b><p>Façon d&#x27;écrire le code pour qu&#x27;il soit facile à lire. Le tutoriel recommande la PEP 8 : indentation de 4 espaces, lignes de 79 caractères au plus, commentaires sur leur propre ligne.</p><p class="cours">S’appuie sur : commentaire (8), indentation (20)</p><p class="cours">Dans le cours : 4. D’autres outils de contrôle de flux</p></div><div data-id="a43"><b><span class="etape">Étape 49</span> structure de données</b><p>Façon d&#x27;organiser plusieurs valeurs dans un même objet. Le chapitre 5 présente la liste, le n-uplet, l&#x27;ensemble et le dictionnaire.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; fruits = [&#x27;orange&#x27;, &#x27;apple&#x27;, &#x27;pear&#x27;, &#x27;banana&#x27;, &#x27;kiwi&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;]
+&gt;&gt;&gt; fruits.count(&#x27;apple&#x27;)
+2
+&gt;&gt;&gt; fruits.count(&#x27;tangerine&#x27;)
+0
+&gt;&gt;&gt; fruits.index(&#x27;banana&#x27;)
+3
+&gt;&gt;&gt; fruits.index(&#x27;banana&#x27;, 4)  # Find next banana starting at position 4
+6
+&gt;&gt;&gt; fruits.reverse()
+&gt;&gt;&gt; fruits
+[&#x27;banana&#x27;, &#x27;apple&#x27;, &#x27;kiwi&#x27;, &#x27;banana&#x27;, &#x27;pear&#x27;, &#x27;apple&#x27;, &#x27;orange&#x27;]
+&gt;&gt;&gt; fruits.append(&#x27;grape&#x27;)
+&gt;&gt;&gt; fruits
+[&#x27;banana&#x27;, &#x27;apple&#x27;, &#x27;kiwi&#x27;, &#x27;banana&#x27;, &#x27;pear&#x27;, &#x27;apple&#x27;, &#x27;orange&#x27;, &#x27;grape&#x27;]
+&gt;&gt;&gt; fruits.sort()
+&gt;&gt;&gt; fruits
+[&#x27;apple&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;banana&#x27;, &#x27;grape&#x27;, &#x27;kiwi&#x27;, &#x27;orange&#x27;, &#x27;pear&#x27;]
+&gt;&gt;&gt; fruits.pop()
+&#x27;pear&#x27;</code></pre><p class="cours">S’appuie sur : valeur (2), liste (11), n-uplet (39), ensemble (48), dictionnaire (50, <i>plus loin</i>)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a44"><b><span class="etape">Étape 36</span> pile</b><p>Utilisation d&#x27;une liste où le dernier élément ajouté est le premier récupéré : on ajoute avec append() et on retire avec pop().</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; stack = [3, 4, 5]
+&gt;&gt;&gt; stack.append(6)
+&gt;&gt;&gt; stack.append(7)
+&gt;&gt;&gt; stack
+[3, 4, 5, 6, 7]
+&gt;&gt;&gt; stack.pop()
+7
+&gt;&gt;&gt; stack
+[3, 4, 5, 6]
+&gt;&gt;&gt; stack.pop()
+6
+&gt;&gt;&gt; stack.pop()
+5
+&gt;&gt;&gt; stack
+[3, 4]</code></pre><p class="cours">S’appuie sur : liste (11)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a45"><b><span class="etape">Étape 37</span> file</b><p>Utilisation où le premier élément ajouté est le premier récupéré. Une liste convient mal, car retirer en début de liste est lent ; le tutoriel conseille collections.deque.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; from collections import deque
+&gt;&gt;&gt; queue = deque([&quot;Eric&quot;, &quot;John&quot;, &quot;Michael&quot;])
+&gt;&gt;&gt; queue.append(&quot;Terry&quot;)           # Terry arrives
+&gt;&gt;&gt; queue.append(&quot;Graham&quot;)          # Graham arrives
+&gt;&gt;&gt; queue.popleft()                 # The first to arrive now leaves
+&#x27;Eric&#x27;
+&gt;&gt;&gt; queue.popleft()                 # The second to arrive now leaves
+&#x27;John&#x27;
+&gt;&gt;&gt; queue                           # Remaining queue in order of arrival
+deque([&#x27;Michael&#x27;, &#x27;Terry&#x27;, &#x27;Graham&#x27;])</code></pre><p class="cours">S’appuie sur : liste (11)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a46"><b><span class="etape">Étape 46</span> liste en compréhension</b><p>Écriture concise pour construire une liste, en appliquant une opération à chaque élément d&#x27;une autre séquence, ou en ne gardant que les éléments qui respectent une condition.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>squares = [x**2 for x in range(10)]</code></pre><p class="cours">S’appuie sur : liste (11), condition (13), séquence (41)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a47"><b><span class="etape">Étape 38</span> instruction del</b><p>Instruction qui retire un élément d&#x27;une liste à partir de son indice, ou une tranche ; elle peut aussi supprimer une variable.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; a = [-1, 1, 66.25, 333, 333, 1234.5]
+&gt;&gt;&gt; del a[0]
+&gt;&gt;&gt; a
+[1, 66.25, 333, 333, 1234.5]
+&gt;&gt;&gt; del a[2:4]
+&gt;&gt;&gt; a
+[1, 66.25, 1234.5]
+&gt;&gt;&gt; del a[:]
+&gt;&gt;&gt; a
+[]</code></pre><p class="cours">S’appuie sur : variable (5), liste (11), tranche (12), instruction (14)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a48"><b><span class="etape">Étape 39</span> n-uplet</b><p>Autre type séquence standard (tuple en anglais) : des valeurs séparées par des virgules, souvent entre parenthèses. Un n-uplet ne peut pas être modifié.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; t = 12345, 54321, &#x27;hello!&#x27;
+&gt;&gt;&gt; t[0]
+12345
+&gt;&gt;&gt; t
+(12345, 54321, &#x27;hello!&#x27;)
+&gt;&gt;&gt; # Tuples may be nested:
+&gt;&gt;&gt; u = t, (1, 2, 3, 4, 5)
+&gt;&gt;&gt; u
+((12345, 54321, &#x27;hello!&#x27;), (1, 2, 3, 4, 5))
+&gt;&gt;&gt; # Tuples are immutable:
+&gt;&gt;&gt; t[0] = 88888
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+TypeError: &#x27;tuple&#x27; object does not support item assignment
+&gt;&gt;&gt; # but they can contain mutable objects:
+&gt;&gt;&gt; v = ([1, 2, 3], [3, 2, 1])
+&gt;&gt;&gt; v
+([1, 2, 3], [3, 2, 1])</code></pre><p class="cours">S’appuie sur : valeur (2), type séquence (10)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a49"><b><span class="etape">Étape 40</span> emballage de n-uplet</b><p>Regroupement de plusieurs valeurs dans un n-uplet, comme dans t = 12345, 54321, &#x27;hello!&#x27;.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; t = 12345, 54321, &#x27;hello!&#x27;
+&gt;&gt;&gt; t[0]
+12345
+&gt;&gt;&gt; t
+(12345, 54321, &#x27;hello!&#x27;)
+&gt;&gt;&gt; # Tuples may be nested:
+&gt;&gt;&gt; u = t, (1, 2, 3, 4, 5)
+&gt;&gt;&gt; u
+((12345, 54321, &#x27;hello!&#x27;), (1, 2, 3, 4, 5))
+&gt;&gt;&gt; # Tuples are immutable:
+&gt;&gt;&gt; t[0] = 88888
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+TypeError: &#x27;tuple&#x27; object does not support item assignment
+&gt;&gt;&gt; # but they can contain mutable objects:
+&gt;&gt;&gt; v = ([1, 2, 3], [3, 2, 1])
+&gt;&gt;&gt; v
+([1, 2, 3], [3, 2, 1])</code></pre><p class="cours">S’appuie sur : valeur (2), n-uplet (39)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a50"><b><span class="etape">Étape 47</span> dissociation de séquence</b><p>Opération inverse de l&#x27;emballage de n-uplet : x, y, z = t affecte chaque élément de la séquence à une variable. Il faut autant de variables que d&#x27;éléments.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; x, y, z = t</code></pre><p class="cours">S’appuie sur : variable (5), emballage de n-uplet (40), séquence (41)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a51"><b><span class="etape">Étape 41</span> séquence</b><p>Famille de types qui partagent l&#x27;accès par indice et les tranches, comme la liste, la chaîne de caractères et le n-uplet.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; t = 12345, 54321, &#x27;hello!&#x27;
+&gt;&gt;&gt; t[0]
+12345
+&gt;&gt;&gt; t
+(12345, 54321, &#x27;hello!&#x27;)
+&gt;&gt;&gt; # Tuples may be nested:
+&gt;&gt;&gt; u = t, (1, 2, 3, 4, 5)
+&gt;&gt;&gt; u
+((12345, 54321, &#x27;hello!&#x27;), (1, 2, 3, 4, 5))
+&gt;&gt;&gt; # Tuples are immutable:
+&gt;&gt;&gt; t[0] = 88888
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+TypeError: &#x27;tuple&#x27; object does not support item assignment
+&gt;&gt;&gt; # but they can contain mutable objects:
+&gt;&gt;&gt; v = ([1, 2, 3], [3, 2, 1])
+&gt;&gt;&gt; v
+([1, 2, 3], [3, 2, 1])</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), tranche (12), n-uplet (39)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a52"><b><span class="etape">Étape 48</span> ensemble</b><p>Collection non ordonnée sans doublons. Elle permet de tester l&#x27;appartenance, de supprimer les doublons, et de calculer unions, intersections et différences.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; basket = {&#x27;apple&#x27;, &#x27;orange&#x27;, &#x27;apple&#x27;, &#x27;pear&#x27;, &#x27;orange&#x27;, &#x27;banana&#x27;}
+&gt;&gt;&gt; print(basket)                      # show that duplicates have been removed
+{&#x27;orange&#x27;, &#x27;banana&#x27;, &#x27;pear&#x27;, &#x27;apple&#x27;}
+&gt;&gt;&gt; &#x27;orange&#x27; in basket                 # fast membership testing
+True
+&gt;&gt;&gt; &#x27;crabgrass&#x27; in basket
+False
+
+&gt;&gt;&gt; # Demonstrate set operations on unique letters from two words
+&gt;&gt;&gt;
+&gt;&gt;&gt; a = set(&#x27;abracadabra&#x27;)
+&gt;&gt;&gt; b = set(&#x27;alacazam&#x27;)
+&gt;&gt;&gt; a                                  # unique letters in a
+{&#x27;a&#x27;, &#x27;r&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;}
+&gt;&gt;&gt; a - b                              # letters in a but not in b
+{&#x27;r&#x27;, &#x27;d&#x27;, &#x27;b&#x27;}
+&gt;&gt;&gt; a | b                              # letters in a or b or both
+{&#x27;a&#x27;, &#x27;c&#x27;, &#x27;r&#x27;, &#x27;d&#x27;, &#x27;b&#x27;, &#x27;m&#x27;, &#x27;z&#x27;, &#x27;l&#x27;}
+&gt;&gt;&gt; a &amp; b                              # letters in both a and b
+{&#x27;a&#x27;, &#x27;c&#x27;}
+&gt;&gt;&gt; a ^ b                              # letters in a or b but not both
+{&#x27;r&#x27;, &#x27;d&#x27;, &#x27;b&#x27;, &#x27;m&#x27;, &#x27;z&#x27;, &#x27;l&#x27;}</code></pre><p class="cours">S’appuie sur : aucune autre notion.</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a53"><b><span class="etape">Étape 50</span> dictionnaire</b><p>Structure de données qui associe des clés uniques à des valeurs : une suite de paires clé-valeur entre accolades.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; tel = {&#x27;jack&#x27;: 4098, &#x27;sape&#x27;: 4139}
+&gt;&gt;&gt; tel[&#x27;guido&#x27;] = 4127
+&gt;&gt;&gt; tel
+{&#x27;jack&#x27;: 4098, &#x27;sape&#x27;: 4139, &#x27;guido&#x27;: 4127}
+&gt;&gt;&gt; tel[&#x27;jack&#x27;]
+4098
+&gt;&gt;&gt; tel[&#x27;irv&#x27;]
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+KeyError: &#x27;irv&#x27;
+&gt;&gt;&gt; print(tel.get(&#x27;irv&#x27;))
+None
+&gt;&gt;&gt; del tel[&#x27;sape&#x27;]
+&gt;&gt;&gt; tel[&#x27;irv&#x27;] = 4127
+&gt;&gt;&gt; tel
+{&#x27;jack&#x27;: 4098, &#x27;guido&#x27;: 4127, &#x27;irv&#x27;: 4127}
+&gt;&gt;&gt; list(tel)
+[&#x27;jack&#x27;, &#x27;guido&#x27;, &#x27;irv&#x27;]
+&gt;&gt;&gt; sorted(tel)
+[&#x27;guido&#x27;, &#x27;irv&#x27;, &#x27;jack&#x27;]
+&gt;&gt;&gt; &#x27;guido&#x27; in tel
+True
+&gt;&gt;&gt; &#x27;jack&#x27; not in tel
+False</code></pre><p class="cours">S’appuie sur : valeur (2), structure de données (49), paire clé-valeur (52, <i>plus loin</i>)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a54"><b><span class="etape">Étape 52</span> paire clé-valeur</b><p>Élément d&#x27;un dictionnaire : une clé, qui doit être unique, et la valeur qui lui est associée, écrites clé: valeur.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; tel = {&#x27;jack&#x27;: 4098, &#x27;sape&#x27;: 4139}
+&gt;&gt;&gt; tel[&#x27;guido&#x27;] = 4127
+&gt;&gt;&gt; tel
+{&#x27;jack&#x27;: 4098, &#x27;sape&#x27;: 4139, &#x27;guido&#x27;: 4127}
+&gt;&gt;&gt; tel[&#x27;jack&#x27;]
+4098
+&gt;&gt;&gt; tel[&#x27;irv&#x27;]
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+KeyError: &#x27;irv&#x27;
+&gt;&gt;&gt; print(tel.get(&#x27;irv&#x27;))
+None
+&gt;&gt;&gt; del tel[&#x27;sape&#x27;]
+&gt;&gt;&gt; tel[&#x27;irv&#x27;] = 4127
+&gt;&gt;&gt; tel
+{&#x27;jack&#x27;: 4098, &#x27;guido&#x27;: 4127, &#x27;irv&#x27;: 4127}
+&gt;&gt;&gt; list(tel)
+[&#x27;jack&#x27;, &#x27;guido&#x27;, &#x27;irv&#x27;]
+&gt;&gt;&gt; sorted(tel)
+[&#x27;guido&#x27;, &#x27;irv&#x27;, &#x27;jack&#x27;]
+&gt;&gt;&gt; &#x27;guido&#x27; in tel
+True
+&gt;&gt;&gt; &#x27;jack&#x27; not in tel
+False</code></pre><p class="cours">S’appuie sur : valeur (2), dictionnaire (50)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a55"><b><span class="etape">Étape 53</span> évaluation en circuit court</b><p>Comportement des opérateurs and et or : leurs arguments sont évalués de gauche à droite, et l&#x27;évaluation s&#x27;arrête dès que le résultat de la condition est connu.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; string1, string2, string3 = &#x27;&#x27;, &#x27;Trondheim&#x27;, &#x27;Hammer Dance&#x27;
+&gt;&gt;&gt; non_null = string1 or string2 or string3
+&gt;&gt;&gt; non_null
+&#x27;Trondheim&#x27;</code></pre><p class="cours">S’appuie sur : argument (3), condition (13)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a56"><b><span class="etape">Étape 54</span> comparaison lexicographique</b><p>Façon de comparer deux séquences : on compare leurs premiers éléments, puis les suivants s&#x27;ils sont égaux, et ainsi de suite, comme pour ranger des mots par ordre alphabétique.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>(1, 2, 3)              &lt; (1, 2, 4)
+[1, 2, 3]              &lt; [1, 2, 4]
+&#x27;ABC&#x27; &lt; &#x27;C&#x27; &lt; &#x27;Pascal&#x27; &lt; &#x27;Python&#x27;
+(1, 2, 3, 4)           &lt; (1, 2, 4)
+(1, 2)                 &lt; (1, 2, -1)
+(1, 2, 3)             == (1.0, 2.0, 3.0)
+(1, 2, (&#x27;aa&#x27;, &#x27;ab&#x27;))   &lt; (1, 2, (&#x27;abc&#x27;, &#x27;a&#x27;), 4)</code></pre><p class="cours">S’appuie sur : séquence (41)</p><p class="cours">Dans le cours : 5. Structures de données</p></div><div data-id="a57"><b><span class="etape">Étape 59</span> module</b><p>Fichier qui contient des définitions Python ; on peut importer ces définitions dans un autre module, dans un script ou en mode interactif.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code># Fibonacci numbers module
+
+def fib(n):
+    &quot;&quot;&quot;Write Fibonacci series up to n.&quot;&quot;&quot;
+    a, b = 0, 1
+    while a &lt; n:
+        print(a, end=&#x27; &#x27;)
+        a, b = b, a+b
+    print()
+
+def fib2(n):
+    &quot;&quot;&quot;Return Fibonacci series up to n.&quot;&quot;&quot;
+    result = []
+    a, b = 0, 1
+    while a &lt; n:
+        result.append(a)
+        a, b = b, a+b
+    return result</code></pre><p class="cours">S’appuie sur : mode interactif (16), fichier (56), script (57)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a58"><b><span class="etape">Étape 61</span> __main__</b><p>Nom du module principal : celui qui contient les variables et les définitions quand on exécute un script ou en mode interactif.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>if __name__ == &quot;__main__&quot;:
+    import sys
+    fib(int(sys.argv[1]))</code></pre><p class="cours">S’appuie sur : variable (5), mode interactif (16), script (57), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a59"><b><span class="etape">Étape 62</span> paquet</b><p>Façon d&#x27;organiser plusieurs modules sous un nom commun, avec des noms à points comme A.B ; c&#x27;est un dossier de modules.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>sound/                          Top-level package
+      __init__.py               Initialize the sound package
+      formats/                  Subpackage for file format conversions
+              __init__.py
+              wavread.py
+              wavwrite.py
+              aiffread.py
+              aiffwrite.py
+              auread.py
+              auwrite.py
+              ...
+      effects/                  Subpackage for sound effects
+              __init__.py
+              echo.py
+              surround.py
+              reverse.py
+              ...
+      filters/                  Subpackage for filters
+              __init__.py
+              equalizer.py
+              vocoder.py
+              karaoke.py
+              ...</code></pre><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a60"><b><span class="etape">Étape 63</span> chemin de recherche des modules</b><p>Liste de dossiers, sys.path, où l&#x27;interpréteur cherche un module à importer quand il ne fait pas partie des modules intégrés.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; import sys
+&gt;&gt;&gt; sys.path.append(&#x27;/ufs/guido/lib/python&#x27;)</code></pre><p class="cours">S’appuie sur : interpréteur (1), liste (11), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a61"><b><span class="etape">Étape 64</span> fichier Python compilé</b><p>Version compilée d&#x27;un module que Python garde en cache dans un fichier .pyc du dossier __pycache__, pour accélérer son chargement.</p><p class="cours">S’appuie sur : fichier (56), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a62"><b><span class="etape">Étape 65</span> fonction dir()</b><p>Fonction native qui donne la liste des noms définis par un module, sous forme de chaînes de caractères.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; import fibo, sys
+&gt;&gt;&gt; dir(fibo)
+[&#x27;__name__&#x27;, &#x27;fib&#x27;, &#x27;fib2&#x27;]
+&gt;&gt;&gt; dir(sys)
+[&#x27;__breakpointhook__&#x27;, &#x27;__displayhook__&#x27;, &#x27;__doc__&#x27;, &#x27;__excepthook__&#x27;,
+ &#x27;__interactivehook__&#x27;, &#x27;__loader__&#x27;, &#x27;__name__&#x27;, &#x27;__package__&#x27;, &#x27;__spec__&#x27;,
+ &#x27;__stderr__&#x27;, &#x27;__stdin__&#x27;, &#x27;__stdout__&#x27;, &#x27;__unraisablehook__&#x27;,
+ &#x27;_clear_type_cache&#x27;, &#x27;_current_frames&#x27;, &#x27;_debugmallocstats&#x27;, &#x27;_framework&#x27;,
+ &#x27;_getframe&#x27;, &#x27;_git&#x27;, &#x27;_home&#x27;, &#x27;_xoptions&#x27;, &#x27;abiflags&#x27;, &#x27;addaudithook&#x27;,
+ &#x27;api_version&#x27;, &#x27;argv&#x27;, &#x27;audit&#x27;, &#x27;base_exec_prefix&#x27;, &#x27;base_prefix&#x27;,
+ &#x27;breakpointhook&#x27;, &#x27;builtin_module_names&#x27;, &#x27;byteorder&#x27;, &#x27;call_tracing&#x27;,
+ &#x27;callstats&#x27;, &#x27;copyright&#x27;, &#x27;displayhook&#x27;, &#x27;dont_write_bytecode&#x27;, &#x27;exc_info&#x27;,
+ &#x27;excepthook&#x27;, &#x27;exec_prefix&#x27;, &#x27;executable&#x27;, &#x27;exit&#x27;, &#x27;flags&#x27;, &#x27;float_info&#x27;,
+ &#x27;float_repr_style&#x27;, &#x27;get_asyncgen_hooks&#x27;, &#x27;get_coroutine_origin_tracking_depth&#x27;,
+ &#x27;getallocatedblocks&#x27;, &#x27;getdefaultencoding&#x27;, &#x27;getdlopenflags&#x27;,
+ &#x27;getfilesystemencodeerrors&#x27;, &#x27;getfilesystemencoding&#x27;, &#x27;getprofile&#x27;,
+ &#x27;getrecursionlimit&#x27;, &#x27;getrefcount&#x27;, &#x27;getsizeof&#x27;, &#x27;getswitchinterval&#x27;,
+ &#x27;gettrace&#x27;, &#x27;hash_info&#x27;, &#x27;hexversion&#x27;, &#x27;implementation&#x27;, &#x27;int_info&#x27;,
+ &#x27;intern&#x27;, &#x27;is_finalizing&#x27;, &#x27;last_traceback&#x27;, &#x27;last_type&#x27;, &#x27;last_value&#x27;,
+ &#x27;maxsize&#x27;, &#x27;maxunicode&#x27;, &#x27;meta_path&#x27;, &#x27;modules&#x27;, &#x27;path&#x27;, &#x27;path_hooks&#x27;,
+ &#x27;path_importer_cache&#x27;, &#x27;platform&#x27;, &#x27;prefix&#x27;, &#x27;ps1&#x27;, &#x27;ps2&#x27;, &#x27;pycache_prefix&#x27;,
+ &#x27;set_asyncgen_hooks&#x27;, &#x27;set_coroutine_origin_tracking_depth&#x27;, &#x27;setdlopenflags&#x27;,
+ &#x27;setprofile&#x27;, &#x27;setrecursionlimit&#x27;, &#x27;setswitchinterval&#x27;, &#x27;settrace&#x27;, &#x27;stderr&#x27;,
+ &#x27;stdin&#x27;, &#x27;stdout&#x27;, &#x27;thread_info&#x27;, &#x27;unraisablehook&#x27;, &#x27;version&#x27;, &#x27;version_info&#x27;,
+ &#x27;warnoptions&#x27;]</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7), liste (11), fonction (25), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a63"><b><span class="etape">Étape 66</span> bibliothèque standard</b><p>Bibliothèque de modules standards fournie avec Python : certains sont intégrés à l&#x27;interpréteur, d&#x27;autres s&#x27;importent au besoin.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; import sys
+&gt;&gt;&gt; sys.ps1
+&#x27;&gt;&gt;&gt; &#x27;
+&gt;&gt;&gt; sys.ps2
+&#x27;... &#x27;
+&gt;&gt;&gt; sys.ps1 = &#x27;C&gt; &#x27;
+C&gt; print(&#x27;Yuck!&#x27;)
+Yuck!
+C&gt;</code></pre><p class="cours">S’appuie sur : interpréteur (1), module (59)</p><p class="cours">Dans le cours : 6. Modules</p></div><div data-id="a64"><b><span class="etape">Étape 85</span> formatage</b><p>Mise en forme d&#x27;une valeur pour l&#x27;afficher : avec une f-string, avec la méthode str.format(), ou en assemblant soi-même des chaînes de caractères.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; year = 2016
+&gt;&gt;&gt; event = &#x27;Referendum&#x27;
+&gt;&gt;&gt; f&#x27;Results of the {year} {event}&#x27;
+&#x27;Results of the 2016 Referendum&#x27;</code></pre><p class="cours">S’appuie sur : valeur (2), chaîne de caractères (7), f-string (55), méthode (84)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a65"><b><span class="etape">Étape 55</span> f-string</b><p>Chaîne de caractères préfixée par f ou F, dans laquelle on écrit des expressions entre { et } ; leur valeur est insérée dans le texte.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; import math
+&gt;&gt;&gt; print(f&#x27;The value of pi is approximately {math.pi:.3f}.&#x27;)
+The value of pi is approximately 3.142.</code></pre><p class="cours">S’appuie sur : valeur (2), expression (4), chaîne de caractères (7)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a66"><b><span class="etape">Étape 56</span> fichier</b><p>Endroit où l&#x27;on sauvegarde des données pour une utilisation future. La fonction open() l&#x27;ouvre et renvoie un objet fichier.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; f = open(&#x27;workfile&#x27;, &#x27;w&#x27;, encoding=&quot;utf-8&quot;)</code></pre><p class="cours">S’appuie sur : fonction (25), objet fichier (67, <i>plus loin</i>)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a67"><b><span class="etape">Étape 67</span> objet fichier</b><p>Objet renvoyé par open(nom, mode, encoding=None), avec lequel on lit et écrit dans un fichier.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; f.read()
+&#x27;This is the entire file.\n&#x27;
+&gt;&gt;&gt; f.read()
+&#x27;&#x27;</code></pre><p class="cours">S’appuie sur : fichier (56)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a68"><b><span class="etape">Étape 68</span> mode d&#x27;ouverture</b><p>Deuxième argument de open() : &#x27;r&#x27; pour lire un fichier, &#x27;w&#x27; pour y écrire en l&#x27;écrasant, &#x27;a&#x27; pour y ajouter des données ; b ouvre le fichier en binaire.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; f = open(&#x27;workfile&#x27;, &#x27;w&#x27;, encoding=&quot;utf-8&quot;)</code></pre><p class="cours">S’appuie sur : argument (3), fichier (56)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a69"><b><span class="etape">Étape 69</span> JSON</b><p>Format répandu de représentation et d&#x27;échange de données ; le module json transforme des données Python en chaîne de caractères, et inversement.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; import json
+&gt;&gt;&gt; x = [1, &#x27;simple&#x27;, &#x27;list&#x27;]
+&gt;&gt;&gt; json.dumps(x)
+&#x27;[1, &quot;simple&quot;, &quot;list&quot;]&#x27;</code></pre><p class="cours">S’appuie sur : chaîne de caractères (7), module (59)</p><p class="cours">Dans le cours : 7. Les entrées/sorties</p></div><div data-id="a70"><b><span class="etape">Étape 70</span> erreur de syntaxe</b><p>Erreur détectée quand Python analyse le code, avant de l&#x27;exécuter ; l&#x27;interpréteur indique la ligne fautive et l&#x27;endroit où l&#x27;erreur a été repérée.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; while True print(&#x27;Hello world&#x27;)
+  File &quot;&lt;stdin&gt;&quot;, line 1
+    while True print(&#x27;Hello world&#x27;)
+               ^^^^^
+SyntaxError: invalid syntax</code></pre><p class="cours">S’appuie sur : interpréteur (1)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a71"><b><span class="etape">Étape 71</span> exception</b><p>Erreur détectée pendant l&#x27;exécution, alors que le code est syntaxiquement correct, comme une division par zéro.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; 10 * (1/0)
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    10 * (1/0)
+          ~^~
+ZeroDivisionError: division by zero
+&gt;&gt;&gt; 4 + spam*3
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    4 + spam*3
+        ^^^^
+NameError: name &#x27;spam&#x27; is not defined
+&gt;&gt;&gt; &#x27;2&#x27; + 2
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    &#x27;2&#x27; + 2
+    ~~~~^~~
+TypeError: can only concatenate str (not &quot;int&quot;) to str</code></pre><p class="cours">S’appuie sur : aucune autre notion.</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a72"><b><span class="etape">Étape 72</span> clause try</b><p>Instructions placées entre try et except : elles sont exécutées en premier, et si une exception survient, la clause except correspondante prend le relais.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; while True:
+...     try:
+...         x = int(input(&quot;Please enter a number: &quot;))
+...         break
+...     except ValueError:
+...         print(&quot;Oops!  That was no valid number.  Try again...&quot;)
+...</code></pre><p class="cours">S’appuie sur : instruction (14), exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a73"><b><span class="etape">Étape 73</span> gestion des exceptions</b><p>Interception d&#x27;une exception avec try et except, pour que le programme réagisse au lieu de s&#x27;arrêter. Il vaut mieux préciser les types d&#x27;exception à gérer.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; while True:
+...     try:
+...         x = int(input(&quot;Please enter a number: &quot;))
+...         break
+...     except ValueError:
+...         print(&quot;Oops!  That was no valid number.  Try again...&quot;)
+...</code></pre><p class="cours">S’appuie sur : exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a74"><b><span class="etape">Étape 74</span> exception non gérée</b><p>Exception qu&#x27;aucune clause except n&#x27;intercepte : l&#x27;exécution s&#x27;arrête avec un message d&#x27;erreur.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; 10 * (1/0)
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    10 * (1/0)
+          ~^~
+ZeroDivisionError: division by zero
+&gt;&gt;&gt; 4 + spam*3
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    4 + spam*3
+        ^^^^
+NameError: name &#x27;spam&#x27; is not defined
+&gt;&gt;&gt; &#x27;2&#x27; + 2
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    &#x27;2&#x27; + 2
+    ~~~~^~~
+TypeError: can only concatenate str (not &quot;int&quot;) to str</code></pre><p class="cours">S’appuie sur : exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a75"><b><span class="etape">Étape 75</span> déclenchement d&#x27;exception</b><p>Utilisation de l&#x27;instruction raise pour déclencher volontairement une exception précise.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; raise NameError(&#x27;HiThere&#x27;)
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    raise NameError(&#x27;HiThere&#x27;)
+NameError: HiThere</code></pre><p class="cours">S’appuie sur : instruction (14), exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a76"><b><span class="etape">Étape 76</span> chaînage d&#x27;exceptions</b><p>Lien entre deux exceptions : raise … from … indique qu&#x27;une exception est la conséquence directe d&#x27;une autre, et les deux apparaissent dans le message.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; def func():
+...     raise ConnectionError
+...
+&gt;&gt;&gt; try:
+...     func()
+... except ConnectionError as exc:
+...     raise RuntimeError(&#x27;Failed to open database&#x27;) from exc
+...
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 2, in &lt;module&gt;
+    func()
+    ~~~~^^
+  File &quot;&lt;stdin&gt;&quot;, line 2, in func
+ConnectionError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 4, in &lt;module&gt;
+    raise RuntimeError(&#x27;Failed to open database&#x27;) from exc
+RuntimeError: Failed to open database</code></pre><p class="cours">S’appuie sur : exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a77"><b><span class="etape">Étape 77</span> action de nettoyage</b><p>Instructions de la clause finally d&#x27;une instruction try : elles s&#x27;exécutent dans tous les cas, qu&#x27;une exception soit survenue ou non.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; try:
+...     raise KeyboardInterrupt
+... finally:
+...     print(&#x27;Goodbye, world!&#x27;)
+...
+Goodbye, world!
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 2, in &lt;module&gt;
+    raise KeyboardInterrupt
+KeyboardInterrupt</code></pre><p class="cours">S’appuie sur : instruction (14), exception (71)</p><p class="cours">Dans le cours : 8. Erreurs et exceptions</p></div><div data-id="a78"><b><span class="etape">Étape 78</span> classe</b><p>Moyen de réunir des données et des fonctionnalités : créer une classe crée un nouveau type d&#x27;objet, dont on peut construire des instances.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>class MyClass:
+    &quot;&quot;&quot;A simple example class&quot;&quot;&quot;
+    i = 12345
+
+    def f(self):
+        return &#x27;hello world&#x27;</code></pre><p class="cours">S’appuie sur : instance (81, <i>plus loin</i>)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a79"><b><span class="etape">Étape 80</span> objet classe</b><p>Objet créé à la fin de la définition d&#x27;une classe ; il donne accès aux attributs de la classe et sert à l&#x27;instanciation.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>class MyClass:
+    &quot;&quot;&quot;A simple example class&quot;&quot;&quot;
+    i = 12345
+
+    def f(self):
+        return &#x27;hello world&#x27;</code></pre><p class="cours">S’appuie sur : classe (78), attribut (79), instanciation (82, <i>plus loin</i>)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a80"><b><span class="etape">Étape 81</span> instance</b><p>Objet construit à partir d&#x27;une classe. Chaque instance a ses propres attributs, qui définissent son état, et des méthodes pour le modifier.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>x = MyClass()</code></pre><p class="cours">S’appuie sur : classe (78), attribut (79), méthode (84, <i>plus loin</i>)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a81"><b><span class="etape">Étape 82</span> instanciation</b><p>Création d&#x27;une instance en appelant l&#x27;objet classe comme une fonction sans paramètre, par exemple x = MaClasse().</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>x = MyClass()</code></pre><p class="cours">S’appuie sur : fonction (25), objet classe (80), instance (81)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a82"><b><span class="etape">Étape 79</span> attribut</b><p>Tout nom qui suit un point : dans z.real, real est un attribut de l&#x27;objet z. Les noms d&#x27;un module sont aussi des attributs.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; class Complex:
+...     def __init__(self, realpart, imagpart):
+...         self.r = realpart
+...         self.i = imagpart
+...
+&gt;&gt;&gt; x = Complex(3.0, -4.5)
+&gt;&gt;&gt; x.r, x.i
+(3.0, -4.5)</code></pre><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a83"><b><span class="etape">Étape 83</span> attribut donnée</b><p>Attribut d&#x27;une instance qui contient une valeur, comme une variable propre à cette instance ; il apparaît dès qu&#x27;on lui affecte une valeur.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>x.counter = 1
+while x.counter &lt; 10:
+    x.counter = x.counter * 2
+print(x.counter)
+del x.counter</code></pre><p class="cours">S’appuie sur : valeur (2), variable (5), attribut (79), instance (81)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a84"><b><span class="etape">Étape 84</span> méthode</b><p>Fonction qui « appartient » à un objet : c&#x27;est la deuxième sorte d&#x27;attribut d&#x27;une instance, après l&#x27;attribut donnée.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>class MyClass:
+    &quot;&quot;&quot;A simple example class&quot;&quot;&quot;
+    i = 12345
+
+    def f(self):
+        return &#x27;hello world&#x27;</code></pre><p class="cours">S’appuie sur : fonction (25), attribut (79), instance (81), attribut donnée (83)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a85"><b><span class="etape">Étape 86</span> objet méthode</b><p>Ce que l&#x27;on obtient en lisant une méthode sur une instance, comme x.f : la fonction de la classe, liée à cette instance.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>xf = x.f
+while True:
+    print(xf())</code></pre><p class="cours">S’appuie sur : fonction (25), classe (78), instance (81), méthode (84)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a86"><b><span class="etape">Étape 87</span> espace de nommage</b><p>Table de correspondance entre des noms et des objets, comme les noms globaux d&#x27;un module ou les noms locaux d&#x27;une fonction.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def scope_test():
+    def do_local():
+        spam = &quot;local spam&quot;
+
+    def do_nonlocal():
+        nonlocal spam
+        spam = &quot;nonlocal spam&quot;
+
+    def do_global():
+        global spam
+        spam = &quot;global spam&quot;
+
+    spam = &quot;test spam&quot;
+    do_local()
+    print(&quot;After local assignment:&quot;, spam)
+    do_nonlocal()
+    print(&quot;After nonlocal assignment:&quot;, spam)
+    do_global()
+    print(&quot;After global assignment:&quot;, spam)
+
+scope_test()
+print(&quot;In global scope:&quot;, spam)</code></pre><p class="cours">S’appuie sur : fonction (25), module (59)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a87"><b><span class="etape">Étape 88</span> portée</b><p>Zone du texte d&#x27;un programme où un espace de nommage est directement accessible, c&#x27;est-à-dire où l&#x27;on peut utiliser un nom sans préfixe.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def scope_test():
+    def do_local():
+        spam = &quot;local spam&quot;
+
+    def do_nonlocal():
+        nonlocal spam
+        spam = &quot;nonlocal spam&quot;
+
+    def do_global():
+        global spam
+        spam = &quot;global spam&quot;
+
+    spam = &quot;test spam&quot;
+    do_local()
+    print(&quot;After local assignment:&quot;, spam)
+    do_nonlocal()
+    print(&quot;After nonlocal assignment:&quot;, spam)
+    do_global()
+    print(&quot;After global assignment:&quot;, spam)
+
+scope_test()
+print(&quot;In global scope:&quot;, spam)</code></pre><p class="cours">S’appuie sur : espace de nommage (87)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a88"><b><span class="etape">Étape 89</span> variable locale</b><p>Variable affectée dans une fonction : elle appartient à la portée de la fonction, sauf si nonlocal ou global indique le contraire.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def scope_test():
+    def do_local():
+        spam = &quot;local spam&quot;
+
+    def do_nonlocal():
+        nonlocal spam
+        spam = &quot;nonlocal spam&quot;
+
+    def do_global():
+        global spam
+        spam = &quot;global spam&quot;
+
+    spam = &quot;test spam&quot;
+    do_local()
+    print(&quot;After local assignment:&quot;, spam)
+    do_nonlocal()
+    print(&quot;After nonlocal assignment:&quot;, spam)
+    do_global()
+    print(&quot;After global assignment:&quot;, spam)
+
+scope_test()
+print(&quot;In global scope:&quot;, spam)</code></pre><p class="cours">S’appuie sur : variable (5), fonction (25), portée (88)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a89"><b><span class="etape">Étape 90</span> héritage</b><p>Mécanisme par lequel une classe dérivée reprend les attributs et les méthodes d&#x27;une ou plusieurs classes de base, et peut redéfinir ses propres méthodes.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>class DerivedClassName(BaseClassName):
+    &lt;statement-1&gt;
+    .
+    .
+    .
+    &lt;statement-N&gt;</code></pre><p class="cours">S’appuie sur : classe (78), attribut (79), méthode (84)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a90"><b><span class="etape">Étape 91</span> ordre de résolution des méthodes</b><p>Ordre dans lequel Python cherche une méthode ou un attribut parmi les classes de base, en cas d&#x27;héritage multiple (MRO en anglais).</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>class DerivedClassName(Base1, Base2, Base3):
+    &lt;statement-1&gt;
+    .
+    .
+    .
+    &lt;statement-N&gt;</code></pre><p class="cours">S’appuie sur : classe (78), attribut (79), méthode (84), héritage (90)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a91"><b><span class="etape">Étape 92</span> variable privée</b><p>Variable d&#x27;une instance qu&#x27;on ne devrait utiliser que de l&#x27;intérieur de l&#x27;objet : par convention, son nom commence par un tiret bas, comme _spam ; rien n&#x27;empêche vraiment d&#x27;y accéder.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>class Mapping:
+    def __init__(self, iterable):
+        self.items_list = []
+        self.__update(iterable)
+
+    def update(self, iterable):
+        for item in iterable:
+            self.items_list.append(item)
+
+    __update = update   # private copy of original update() method
+
+class MappingSubclass(Mapping):
+
+    def update(self, keys, values):
+        # provides new signature for update()
+        # but does not break __init__()
+        for item in zip(keys, values):
+            self.items_list.append(item)</code></pre><p class="cours">S’appuie sur : variable (5), instance (81)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a92"><b><span class="etape">Étape 93</span> itérateur</b><p>Objet qui donne les éléments d&#x27;un conteneur un par un. L&#x27;instruction for appelle iter() pour l&#x27;obtenir, puis demande chaque élément jusqu&#x27;à l&#x27;exception StopIteration.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; s = &#x27;abc&#x27;
+&gt;&gt;&gt; it = iter(s)
+&gt;&gt;&gt; it
+&lt;str_iterator object at 0x10c90e650&gt;
+&gt;&gt;&gt; next(it)
+&#x27;a&#x27;
+&gt;&gt;&gt; next(it)
+&#x27;b&#x27;
+&gt;&gt;&gt; next(it)
+&#x27;c&#x27;
+&gt;&gt;&gt; next(it)
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    next(it)
+StopIteration</code></pre><p class="cours">S’appuie sur : instruction for (42), exception (71)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a93"><b><span class="etape">Étape 94</span> générateur</b><p>Outil simple pour créer des itérateurs : on l&#x27;écrit comme une fonction, mais il utilise yield pour renvoyer ses valeurs, et reprend là où il s&#x27;était arrêté.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>def reverse(data):
+    for index in range(len(data)-1, -1, -1):
+        yield data[index]</code></pre><p class="cours">S’appuie sur : valeur (2), fonction (25), itérateur (93)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a94"><b><span class="etape">Étape 95</span> expression génératrice</b><p>Générateur simple écrit comme une liste en compréhension, mais entre parenthèses, par exemple sum(i * i for i in range(10)).</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; sum(i*i for i in range(10))                 # sum of squares
+285
+
+&gt;&gt;&gt; xvec = [10, 20, 30]
+&gt;&gt;&gt; yvec = [7, 5, 3]
+&gt;&gt;&gt; sum(x*y for x,y in zip(xvec, yvec))         # dot product
+260
+
+&gt;&gt;&gt; unique_words = set(word for line in page  for word in line.split())
+
+&gt;&gt;&gt; valedictorian = max((student.gpa, student.name) for student in graduates)
+
+&gt;&gt;&gt; data = &#x27;golf&#x27;
+&gt;&gt;&gt; list(data[i] for i in range(len(data)-1, -1, -1))
+[&#x27;f&#x27;, &#x27;l&#x27;, &#x27;o&#x27;, &#x27;g&#x27;]</code></pre><p class="cours">S’appuie sur : liste en compréhension (46), générateur (94)</p><p class="cours">Dans le cours : 9. Classes</p></div><div data-id="a95"><b><span class="etape">Étape 96</span> entrée et sortie standard</b><p>Les flux stdin, stdout et stderr, accessibles par le module sys ; stderr sert aux messages d&#x27;erreur, qui restent visibles même si stdout est redirigé.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; sys.stderr.write(&#x27;Warning, log file not found starting a new one\n&#x27;)
+Warning, log file not found starting a new one</code></pre><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 10. Survol de la bibliothèque standard</p></div><div data-id="a96"><b><span class="etape">Étape 97</span> ramasse-miettes</b><p>Mécanisme qui libère la mémoire des objets devenus inutiles ; Python compte les références et utilise le ramasse-miettes pour éliminer les cycles.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; import weakref, gc
+&gt;&gt;&gt; class A:
+...     def __init__(self, value):
+...         self.value = value
+...     def __repr__(self):
+...         return str(self.value)
+...
+&gt;&gt;&gt; a = A(10)                   # create a reference
+&gt;&gt;&gt; d = weakref.WeakValueDictionary()
+&gt;&gt;&gt; d[&#x27;primary&#x27;] = a            # does not create a reference
+&gt;&gt;&gt; d[&#x27;primary&#x27;]                # fetch the object if it is still alive
+10
+&gt;&gt;&gt; del a                       # remove the one reference
+&gt;&gt;&gt; gc.collect()                # run garbage collection right away
+0
+&gt;&gt;&gt; d[&#x27;primary&#x27;]                # entry was automatically removed
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+    d[&#x27;primary&#x27;]                # entry was automatically removed
+  File &quot;C:/python314/lib/weakref.py&quot;, line 46, in __getitem__
+    o = self.data[key]()
+KeyError: &#x27;primary&#x27;</code></pre><p class="cours">S’appuie sur : aucune autre notion.</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a97"><b><span class="etape">Étape 98</span> tas</b><p>Liste organisée par le module heapq pour que son plus petit élément soit toujours en première position (indice 0).</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; from heapq import heapify, heappop, heappush
+&gt;&gt;&gt; data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]
+&gt;&gt;&gt; heapify(data)                      # rearrange the list into heap order
+&gt;&gt;&gt; heappush(data, -5)                 # add a new entry
+&gt;&gt;&gt; [heappop(data) for i in range(3)]  # fetch the three smallest entries
+[-5, 0, 1]</code></pre><p class="cours">S’appuie sur : liste (11), module (59)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a98"><b><span class="etape">Étape 99</span> verrou</b><p>Outil de synchronisation du module threading, qui coordonne plusieurs fils d&#x27;exécution partageant des données.</p><p class="cours">S’appuie sur : module (59)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a99"><b><span class="etape">Étape 100</span> sémaphore</b><p>Autre outil de synchronisation du module threading, à côté du verrou et des événements.</p><p class="cours">S’appuie sur : module (59), verrou (99)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a100"><b><span class="etape">Étape 101</span> fonction de rappel</b><p>Fonction appelée automatiquement quand un événement se produit, par exemple quand un objet référencé faiblement est supprimé.</p><p class="cours">S’appuie sur : fonction (25)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a101"><b><span class="etape">Étape 102</span> gabarit</b><p>Texte à trous, créé avec la classe string.Template, que des non-développeurs peuvent remplir sans modifier le programme.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; from string import Template
+&gt;&gt;&gt; t = Template(&#x27;${village}folk send $$10 to $cause.&#x27;)
+&gt;&gt;&gt; t.substitute(village=&#x27;Nottingham&#x27;, cause=&#x27;the ditch fund&#x27;)
+&#x27;Nottinghamfolk send $10 to the ditch fund.&#x27;</code></pre><p class="cours">S’appuie sur : classe (78)</p><p class="cours">Dans le cours : 11. Survol de la bibliothèque standard — Deuxième partie</p></div><div data-id="a102"><b><span class="etape">Étape 103</span> environnement virtuel</b><p>Dossier autonome qui contient une installation de Python et des paquets supplémentaires, pour qu&#x27;une application ait les versions dont elle a besoin.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>python -m venv tutorial-env</code></pre><p class="cours">S’appuie sur : paquet (62)</p><p class="cours">Dans le cours : 12. Environnements virtuels et paquets</p></div><div data-id="a103"><b><span class="etape">Étape 105</span> pip</b><p>Programme qui installe, met à jour et supprime des paquets ; par défaut, il les prend sur le Python Package Index.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>(tutorial-env) $ python -m pip install novas
+Collecting novas
+  Downloading novas-3.1.1.3.tar.gz (136kB)
+Installing collected packages: novas
+  Running setup.py install for novas
+Successfully installed novas-3.1.1.3</code></pre><p class="cours">S’appuie sur : paquet (62), Python Package Index (104)</p><p class="cours">Dans le cours : 12. Environnements virtuels et paquets</p></div><div data-id="a104"><b><span class="etape">Étape 104</span> Python Package Index</b><p>Catalogue en ligne (pypi.org) de paquets et de modules Python, alimenté par les utilisateurs.</p><p class="cours">S’appuie sur : module (59), paquet (62)</p><p class="cours">Dans le cours : 13. Pour aller plus loin</p></div><div data-id="a105"><b><span class="etape">Étape 106</span> édition interactive</b><p>Possibilité, dans l&#x27;interpréteur interactif, de modifier la ligne en cours de saisie, comme dans les shells Bash ou Korn.</p><p class="cours">S’appuie sur : interpréteur (1)</p><p class="cours">Dans le cours : 14. Édition interactive des entrées et substitution d’historique</p></div><div data-id="a106"><b><span class="etape">Étape 107</span> historique</b><p>Liste des lignes déjà saisies dans l&#x27;interpréteur interactif, que l&#x27;on peut rappeler et modifier.</p><p class="cours">S’appuie sur : interpréteur (1), liste (11)</p><p class="cours">Dans le cours : 14. Édition interactive des entrées et substitution d’historique</p></div><div data-id="a107"><b><span class="etape">Étape 108</span> complétion automatique</b><p>Complétion des noms de variables et de modules par la touche Tab dans l&#x27;interpréteur interactif.</p><p class="cours">S’appuie sur : interpréteur (1), variable (5), module (59)</p><p class="cours">Dans le cours : 14. Édition interactive des entrées et substitution d’historique</p></div><div data-id="a108"><b><span class="etape">Étape 109</span> nombre à virgule flottante</b><p>Nombre décimal tel que l&#x27;ordinateur le stocke : en fractions binaires, ce qui n&#x27;est qu&#x27;une approximation pour la plupart des fractions décimales.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; 0.1
+0.1000000000000000055511151231257827021181583404541015625</code></pre><p class="cours">S’appuie sur : nombre (6)</p><p class="cours">Dans le cours : 15. Floating-Point Arithmetic: Issues and Limitations</p></div><div data-id="a109"><b><span class="etape">Étape 110</span> erreur de représentation</b><p>Écart dû au fait que la plupart des fractions décimales ne peuvent pas être représentées exactement en binaire, comme 0.1 dans un nombre à virgule flottante.</p><p class="cours">Exemple du tutoriel officiel :</p><pre class="ex"><code>&gt;&gt;&gt; 0.1 + 0.1 + 0.1 == 0.3
+False</code></pre><p class="cours">S’appuie sur : nombre à virgule flottante (109)</p><p class="cours">Dans le cours : 15. Floating-Point Arithmetic: Issues and Limitations</p></div></div>
 
 <script>
 {
@@ -147,8 +960,11 @@ footer a{color:inherit}
     const barre = document.getElementById("parcours");
     const bas = (barre ? barre.getBoundingClientRect().top : window.innerHeight) - r.bottom - 10;
     const haut = r.top - 10;
-    if (c.offsetHeight <= bas || bas >= haut) c.style.top = (r.bottom - s.top + 10) + "px";
-    else c.style.top = (r.top - s.top - c.offsetHeight - 10) + "px";
+    let y = (c.offsetHeight <= bas || bas >= haut) ? r.bottom + 10 : r.top - c.offsetHeight - 10;
+    // la carte reste entière à l'écran, au-dessus de la barre du parcours
+    const limite = (barre ? barre.getBoundingClientRect().top : window.innerHeight) - 8 - c.offsetHeight;
+    y = Math.max(8, Math.min(y, limite));
+    c.style.top = (y - s.top) + "px";
     return c;
   };
   const eclairer = () => {
