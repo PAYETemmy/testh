@@ -106,8 +106,8 @@ footer a{color:inherit}
 <p>Les 110 notions du tutoriel officiel de Python 3.14. 109 atomes sont reliés entre eux comme des neurones, par 243 liaisons : chaque liaison part d’une notion et descend vers une notion que sa définition utilise. On lit de bas en haut : au niveau 0, les définitions ne s’appuient sur aucune autre notion ; chaque niveau au-dessus s’appuie sur des niveaux inférieurs, jusqu’au niveau 12.</p>
 <p>Certaines notions se définissent l’une par l’autre. Dans ce cas, la liaison qui renvoie à une notion vue plus loin dans le parcours est tracée en pointillé (23 liaisons) : elle ne compte pas pour le niveau, et la définition se comprend entièrement après coup.</p>
 <p><b>Par où commencer :</b> suivez le parcours avec le bouton « Suivant », en bas de l’écran. Les atomes sont numérotés dans un ordre où chaque définition n’utilise que des notions déjà vues ; le panneau de chaque notion indique sur quelles notions elle s’appuie, avec leur numéro. Cet ordre est un tri topologique, la méthode standard pour ordonner des éléments qui dépendent les uns des autres (celle du module <code>graphlib</code> de la bibliothèque standard de Python) ; à égalité, l’ordre du cours décide. Quand des notions se définissent l’une par l’autre, aucun ordre ne peut tout satisfaire : l’ordre choisi réduit le nombre de renvois vers l’avant (problème standard de l’ensemble d’arcs de rétroaction, en anglais <i>feedback arc set</i>). Il en reste 23, marqués « plus loin » dans le panneau et tracés en pointillé.</p>
-<p>Survolez un atome pour lire sa définition et éclairer ses liaisons. Cliquez des atomes l’un après l’autre : ils restent sélectionnés, avec leurs liaisons éclairées, et seul le panneau du dernier atome cliqué reste affiché. Cliquez de nouveau un atome sélectionné pour le retirer.</p>
-<p><b>Vos acquis :</b> chaque notion vue dans le parcours ou cliquée devient blanche et s’entoure d’un anneau. Les notions en couleur qui s’éclairent autour sont reliées à vos acquis, mais pas encore vues. Le blanc n’est pas le seul repère : l’anneau marque aussi les acquis, comme le demandent les règles d’accessibilité du web WCAG (critère 1.4.1 : une information ne doit pas passer par la couleur seule).</p>
+<p>Survolez un atome pour lire sa définition et éclairer les notions sur lesquelles elle s’appuie. Cliquez des atomes l’un après l’autre : ils restent sélectionnés, et seul le panneau du dernier atome cliqué reste affiché. Cliquez de nouveau un atome sélectionné pour le retirer.</p>
+<p><b>Vos acquis :</b> chaque notion vue dans le parcours ou cliquée devient blanche et s’entoure d’un anneau. Seules restent éclairées les liaisons entre vos acquis, et celles qui partent de la notion affichée vers les notions sur lesquelles elle s’appuie. Le blanc n’est pas le seul repère : l’anneau marque aussi les acquis, comme le demandent les règles d’accessibilité du web WCAG (critère 1.4.1 : une information ne doit pas passer par la couleur seule).</p>
 <p class="src">Notions : celles que le <a href="https://docs.python.org/fr/3.14/tutorial/index.html">tutoriel officiel</a> met en italique quand il les présente, celles des titres de ses sections, « commentaire » tiré de son index, et six mots que le cours emploie partout (variable, valeur, expression, instruction, boucle, condition). Définitions : rédigées en français d’après les explications du tutoriel ; chacune indique le chapitre où la notion apparaît. Liaisons : notions de la liste nommées dans chaque définition. Tutoriel © Python Software Foundation, sous licence Python Software Foundation License Version 2.</p>
 </div>
 </footer>
@@ -158,14 +158,14 @@ footer a{color:inherit}
     liens.forEach(l => l.classList.remove("actif"));
     const sur = [...actifs].filter(id => mol.querySelector("#" + id));
     mol.classList.toggle("focus", sur.length > 0);
-    sur.forEach(id => {
-      mol.querySelector("#" + id).classList.add("actif");
-      liens.forEach(l => {
-        if (l.dataset.de === id || l.dataset.vers === id) {
-          l.classList.add("actif");
-          mol.querySelector("#" + (l.dataset.de === id ? l.dataset.vers : l.dataset.de)).classList.add("voisin");
-        }
-      });
+    sur.forEach(id => mol.querySelector("#" + id).classList.add("actif"));
+    // notion affichée : celle survolée, sinon la dernière cliquée
+    const f = survol || (courant && courant.id);
+    liens.forEach(l => {
+      const entreAcquis = choix.has(l.dataset.de) && choix.has(l.dataset.vers);
+      const appui = l.dataset.de === f;
+      if (entreAcquis || appui) l.classList.add("actif");
+      if (appui && mol.querySelector("#" + l.dataset.vers)) mol.querySelector("#" + l.dataset.vers).classList.add("voisin");
     });
   };
   const fermerCarte = () => {
