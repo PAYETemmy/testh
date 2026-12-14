@@ -26,6 +26,7 @@ code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border-radius:22px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
 .pill .num{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:var(--mute);color:var(--bg);font-size:11px;font-weight:800}
 .pill.epingle{border-color:var(--ink)}
+.pill.epingle .num{background:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .pill:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 <section class="band isoles">
@@ -56,8 +57,11 @@ code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 #mol.focus .at.actif,#mol.focus .at.voisin{opacity:1}
 #mol.focus .l.actif{opacity:1;stroke:var(--ink);stroke-width:1.1}
 #mol .at.actif .halo{opacity:.45}
-#mol .at.epingle .halo{opacity:.55}
-#mol .at.epingle .orb{stroke:var(--ink);stroke-width:2}
+#mol .at.epingle .halo{fill:none;stroke:var(--ink);stroke-width:2;opacity:1}
+#mol .at.epingle .orb{fill:var(--ink)}
+#mol .at.epingle text:not(.num){font-weight:800}
+#mol .at.epingle .num{fill:var(--bg);stroke:none}
+#mol.focus .at.epingle{opacity:1}
 .carte{position:absolute;z-index:6;width:min(360px,calc(100vw - 32px));padding:12px 14px;background:#16302c;border:2px solid var(--c1);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:15px}
 .carte b{display:block;margin-bottom:4px}
 .carte .etape{display:inline-block;margin-right:6px;padding:0 7px;border-radius:9px;background:var(--c1);color:var(--bg);font-size:12px;font-weight:800;vertical-align:1px}
@@ -103,6 +107,7 @@ footer a{color:inherit}
 <p>Certaines notions se définissent l’une par l’autre. Dans ce cas, la liaison qui renvoie à une notion vue plus loin dans le parcours est tracée en pointillé (23 liaisons) : elle ne compte pas pour le niveau, et la définition se comprend entièrement après coup.</p>
 <p><b>Par où commencer :</b> suivez le parcours avec le bouton « Suivant », en bas de l’écran. Les atomes sont numérotés dans un ordre où chaque définition n’utilise que des notions déjà vues ; le panneau de chaque notion indique sur quelles notions elle s’appuie, avec leur numéro. Cet ordre est un tri topologique, la méthode standard pour ordonner des éléments qui dépendent les uns des autres (celle du module <code>graphlib</code> de la bibliothèque standard de Python) ; à égalité, l’ordre du cours décide. Quand des notions se définissent l’une par l’autre, aucun ordre ne peut tout satisfaire : l’ordre choisi réduit le nombre de renvois vers l’avant (problème standard de l’ensemble d’arcs de rétroaction, en anglais <i>feedback arc set</i>). Il en reste 23, marqués « plus loin » dans le panneau et tracés en pointillé.</p>
 <p>Survolez un atome pour lire sa définition et éclairer ses liaisons. Cliquez des atomes l’un après l’autre : ils restent sélectionnés, avec leurs liaisons éclairées, et seul le panneau du dernier atome cliqué reste affiché. Cliquez de nouveau un atome sélectionné pour le retirer.</p>
+<p><b>Vos acquis :</b> chaque notion vue dans le parcours ou cliquée devient blanche et s’entoure d’un anneau. Les notions en couleur qui s’éclairent autour sont reliées à vos acquis, mais pas encore vues. Le blanc n’est pas le seul repère : l’anneau marque aussi les acquis, comme le demandent les règles d’accessibilité du web WCAG (critère 1.4.1 : une information ne doit pas passer par la couleur seule).</p>
 <p class="src">Notions : celles que le <a href="https://docs.python.org/fr/3.14/tutorial/index.html">tutoriel officiel</a> met en italique quand il les présente, celles des titres de ses sections, « commentaire » tiré de son index, et six mots que le cours emploie partout (variable, valeur, expression, instruction, boucle, condition). Définitions : rédigées en français d’après les explications du tutoriel ; chacune indique le chapitre où la notion apparaît. Liaisons : notions de la liste nommées dans chaque définition. Tutoriel © Python Software Foundation, sous licence Python Software Foundation License Version 2.</p>
 </div>
 </footer>
