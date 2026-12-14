@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atomes du vocabulaire Python</title>
 <meta name="claude:search" content="Le vocabulaire du tutoriel officiel de Python 3.14 (interpréteur, indentation, variable, boucle, liste, fonction, module, classe…) dessiné comme des atomes reliés entre eux à la manière de neurones, de bas en haut : chaque liaison va d'une notion vers une notion que sa définition utilise. Chaque définition indique le chapitre du cours où la notion apparaît. Survoler un atome affiche sa définition en français et éclaire ses liaisons, cliquer la garde affichée. Réseau de neurones du vocabulaire, graphe de notions sur fond sombre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 .wrap{max-width:1240px;margin-inline:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -66,15 +66,15 @@ code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .carte.fixe{z-index:5}
 .carte[hidden]{display:none}
 #defs{display:none}
-body{padding-bottom:72px}
-#parcours{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b1715;border-top:2px solid var(--c1)}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#parcours{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(720px,calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));z-index:20;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;padding:6px;background:#0b1715;border:2px solid var(--c1);border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #parcours button{flex:none;min-width:44px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--c1);background:var(--bg);color:var(--ink);font:700 15px/1 Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 #parcours button.principal{background:var(--c1);color:var(--bg)}
 #parcours button:disabled{opacity:.35;cursor:default}
 #parcours button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #etat{min-width:0;max-width:46ch;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){
-  #parcours{justify-content:space-between}
+  #parcours{justify-content:space-between;bottom:calc(16px + env(safe-area-inset-bottom))}
   #parcours button{padding:0 12px}
   #parcours .txt{display:none}
   #parcours #suiv.depart .txt{display:inline}
@@ -140,7 +140,7 @@ footer a{color:inherit}
     left = Math.max(16, Math.min(left, s.width - w - 16));
     c.style.left = left + "px";
     const barre = document.getElementById("parcours");
-    const bas = window.innerHeight - (barre ? barre.offsetHeight : 0) - r.bottom - 10;
+    const bas = (barre ? barre.getBoundingClientRect().top : window.innerHeight) - r.bottom - 10;
     const haut = r.top - 10;
     if (c.offsetHeight <= bas || bas >= haut) c.style.top = (r.bottom - s.top + 10) + "px";
     else c.style.top = (r.top - s.top - c.offsetHeight - 10) + "px";
